@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-checking">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velona Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Molle:ital@1&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="module">
+        try {
+            const { isAdminEmail, waitForAuthState } = await import("./auth.js");
+            const user = await waitForAuthState();
+            if (user && isAdminEmail(user.email)) {
+                window.location.replace("admin.html");
+            } else if (user) {
+                document.documentElement.classList.remove("auth-checking");
+            } else {
+                window.location.replace("welcome.html");
+            }
+        } catch (error) {
+            console.error("Could not verify the saved account.", error);
+            window.location.replace("welcome.html");
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+
+        <!-- logo  -->
+        <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNavigation" data-mobile-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- nav  -->
+        <nav id="siteNavigation" aria-label="Main navigation" data-mobile-navigation>
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="rooms.html">Room</a>
+            <a href="services.html">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- profile  -->
+
+        <div class="profile profile--account" id="accountProfile">
+            <a class="profile__sign-in" id="profileSignIn" href="signUp.html">
+                <span class="profile__avatar" aria-hidden="true">
+                    <img src="asset/person_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </span>
+                <span>Sign in / Join</span>
+            </a>
+            <details class="profile__menu" id="profileMenu" hidden>
+                <summary aria-label="Toggle account menu">
+                    <span class="profile__avatar profile__avatar--initials" id="profileAvatar" aria-hidden="true"></span>
+                    <span class="profile__details">
+                        <strong id="profileName"></strong>
+                        <small id="profileEmail"></small>
+                    </span>
+                    <span class="profile__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile__menu-panel">
+                    <div class="profile__panel-heading">
+                        <div>
+                            <p class="profile__eyebrow">MY ACCOUNT</p>
+                            <p class="profile__signed-in"><span></span> Signed in</p>
+                        </div>
+                    </div>
+                    <div class="profile__identity">
+                        <span class="profile__avatar profile__avatar--initials profile__avatar--large" id="profilePanelAvatar" aria-hidden="true"></span>
+                        <span class="profile__identity-details">
+                            <strong id="profilePanelName"></strong>
+                            <small id="profilePanelEmail"></small>
+                        </span>
+                    </div>
+                    <div class="profile__menu-actions">
+                        <button id="changePhotoButton" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h3l1.5-2h7L17 7h3v12H4z" />
+                                <circle cx="12" cy="13" r="3.5" />
+                            </svg>
+                            <span>Change profile photo</span>
+                        </button>
+                        <button id="logoutButton" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10" />
+                            </svg>
+                            <span>Sign out</span>
+                        </button>
+                    </div>
+                    <div class="profile__danger-zone">
+                        <button id="deleteAccountButton" type="button">Delete account</button>
+                    </div>
+                    <p class="profile__message" id="profileMessage" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+            <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+        </div>
+    </header>
+
+    <main>
+        <h1>Welcome Back!</h1>
+        <p>Enjoy a luxyrious stay with Velona Hotel</p>
+        <a class="home-booking-link" href="rooms.html">Book a Room <span class="direction" aria-hidden="true">&rarr;</span></a>
+        <!-- Hotel feature bar -->
+        <section class="advts" aria-label="Hotel features">
+            <article class="advtOne">
+                <svg class="featureIcon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M8 28 20 13h24l12 15-24 25Z" />
+                    <path d="M20 13l12 40 12-40M8 28h48M32 53l-5-25 5-15 5 15Z" />
+                </svg>
+                <div>
+                    <h2>Luxury Rooms</h2>
+                    <p>Modern &amp; Elegant</p>
+                </div>
+            </article>
+
+            <article class="adtTwo">
+                <svg class="featureIcon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M20 34h24l6 7H14l6-7Z" />
+                    <path d="M32 34c-7 0-10-5-10-12 0-6 4-10 10-10s10 4 10 10c0 7-3 12-10 12Z" />
+                    <path d="M16 41h32l6 12H10l6-12ZM32 12V7M15 18l-5-4M49 18l5-4" />
+                </svg>
+                <div>
+                    <h2>Premium Services</h2>
+                    <p>Always at Your Service</p>
+                </div>
+            </article>
+
+            <article class="adtThree">
+                <svg class="featureIcon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M20 38h-2a9 9 0 0 1-9-9v-8a9 9 0 0 1 9-9h3M44 38h2a9 9 0 0 0 9-9v-8a9 9 0 0 0-9-9h-3" />
+                    <path d="M21 12v-2a11 11 0 0 1 22 0v2M18 38v8h10l4 5h7l5-5h2v-8M9 29v-8M55 29v-8" />
+                </svg>
+                <div>
+                    <h2>24/7 Support</h2>
+                    <p>We're Here for You</p>
+                </div>
+            </article>
+
+            <article class="adtFour">
+                <svg class="featureIcon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 6 53 14v14c0 13-8 24-21 30C19 52 11 41 11 28V14Z" />
+                    <path d="m23 32 6 6 13-15" />
+                </svg>
+                <div>
+                    <h2>Secure Booking</h2>
+                    <p>Safe &amp; Private</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Featured room cards; View all opens the complete room catalog. -->
+
+    <div class="rooms">
+        <div class="roomHdns">
+            <h1>Our Rooms</h1>
+            <p>Find your perfect place to unwind</p>
+        </div>
+
+        <!-- views  -->
+        <div class="view">
+            <a href="rooms.html">View all <span class="direction" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+    </div>
+    <!-- Three selected rooms for a quick preview from the home page. -->
+    <section class="roomChoices" aria-label="Room choices">
+        <article class="room-card">
+            <div class="room-card__image">
+                <img src="asset/room-1.jpg" alt="Elegant hotel room with a king bed and a city view">
+                <span class="room-card__label">City escape</span>
+            </div>
+            <div class="room-card__content">
+                <p class="room-card__type">THE VELONA COLLECTION</p>
+                <h2>Panorama Suite</h2>
+                <p>Settle into a softly lit suite with a front-row view of the city skyline.</p>
+                <p class="room-card__price"><span>Sample rate</span> ₦120,000 <span>/ night</span></p>
+                <a class="room-card__link room-card__book" href="booking.html?room=Panorama%20Suite">Book Now <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <div class="room-card__image">
+                <img src="asset/room-2.jpg" alt="Peaceful hotel room with soft lighting and comfortable furnishings">
+                <span class="room-card__label">Private retreat</span>
+            </div>
+            <div class="room-card__content">
+                <p class="room-card__type">THE VELONA COLLECTION</p>
+                <h2>Twilight Villa</h2>
+                <p>Unwind in a secluded villa framed by peaceful water and dusky mountain views.</p>
+                <p class="room-card__price"><span>Sample rate</span> ₦170,000 <span>/ night</span></p>
+                <a class="room-card__link room-card__book" href="booking.html?room=Twilight%20Villa">Book Now <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+
+        <article class="room-card">
+            <div class="room-card__image">
+                <img src="asset/room-3.jpg" alt="Spacious hotel room with a king bed and elegant decor">
+                <span class="room-card__label">Guest favorite</span>
+            </div>
+            <div class="room-card__content">
+                <p class="room-card__type">THE VELONA COLLECTION</p>
+                <h2>Deluxe King Room</h2>
+                <p>Make yourself at home in a generous king room with elegant, timeless details.</p>
+                <p class="room-card__price"><span>Sample rate</span> ₦65,000 <span>/ night</span></p>
+                <a class="room-card__link room-card__book" href="booking.html?room=Deluxe%20King%20Room">Book Now <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+    </section>
+
+    <section class="home-about" id="about" aria-labelledby="about-title">
+        <div class="home-about__image">
+            <img src="asset/Velona Hotel Grand Reception Lobby.png" alt="Warmly lit reception lobby at Velona Hotel" loading="lazy">
+        </div>
+        <div class="home-about__content">
+            <p class="home-section__eyebrow">WELCOME TO VELONA</p>
+            <h2 id="about-title">A stay made for slowing down</h2>
+            <p>At Velona Hotel, thoughtful comfort and warm hospitality come together to make every visit feel special. Settle into a welcoming room, enjoy the little details, and make time for what matters.</p>
+            <ul class="home-about__highlights">
+                <li><span aria-hidden="true">✦</span> Comfortable rooms for every kind of stay</li>
+                <li><span aria-hidden="true">✦</span> Helpful service whenever you need it</li>
+                <li><span aria-hidden="true">✦</span> A relaxing base in Abeokuta</li>
+            </ul>
+            <a class="home-section__button" href="rooms.html">Explore our rooms <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </section>
+
+    <section class="home-gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="home-section__heading">
+            <p class="home-section__eyebrow">A LOOK AROUND</p>
+            <h2 id="gallery-title">The Velona experience</h2>
+            <p>Take a glimpse at the spaces made for a memorable stay.</p>
+        </div>
+        <div class="home-gallery__grid">
+            <figure class="home-gallery__item home-gallery__item--large">
+                <img src="asset/room-1.jpg" alt="Elegant guest room with a large bed" loading="lazy">
+                <figcaption>Rest easy</figcaption>
+            </figure>
+            <figure class="home-gallery__item">
+                <img src="asset/room-2.jpg" alt="Comfortable hotel room with soft lighting" loading="lazy">
+                <figcaption>Your own retreat</figcaption>
+            </figure>
+            <figure class="home-gallery__item">
+                <img src="asset/room-3.jpg" alt="Bright guest room with refined furnishings" loading="lazy">
+                <figcaption>Thoughtful details</figcaption>
+            </figure>
+            <figure class="home-gallery__item home-gallery__item--wide">
+                <img src="asset/room-4.jpg" alt="Modern hotel room with a calm neutral palette" loading="lazy">
+                <figcaption>Settle in</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="home-contact" id="contact" aria-labelledby="contact-title">
+        <div class="home-contact__intro">
+            <p class="home-section__eyebrow">WE’RE HERE TO HELP</p>
+            <h2 id="contact-title">Let’s make your stay special</h2>
+            <p>Questions about a room or planning a visit? Get in touch with our team.</p>
+            <a class="home-section__button" href="mailto:info@velonahotel.com">Send us an email <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="home-contact__details">
+            <div>
+                <span class="home-contact__icon" aria-hidden="true">⌖</span>
+                <p class="home-contact__label">Visit us</p>
+                <p>123 Luxury Avenue<br>Abeokuta, Ogun State, Nigeria</p>
+            </div>
+            <div>
+                <span class="home-contact__icon" aria-hidden="true">☎</span>
+                <p class="home-contact__label">Call our team</p>
+                <p><a href="tel:+2348111532261">+234 0811 153 2261</a><br><a href="tel:+2349076543210">+234 0907 654 3210</a></p>
+            </div>
+            <div>
+                <span class="home-contact__icon" aria-hidden="true">✉</span>
+                <p class="home-contact__label">Email</p>
+                <p><a href="mailto:info@velonahotel.com">info@velonahotel.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="velona-footer" id="footer">
+        <div class="velona-footer__hero" aria-hidden="true"></div>
+        <div class="velona-footer__main">
+            <section class="velona-footer__brand" aria-label="About Velona Hotel">
+                <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+                <p class="velona-footer__tagline">Luxury, Comfort, Unforgettable Stay.</p>
+                <p class="velona-footer__tagline-desc">Experience world-class hospitality with elegance and comfort at Velona Hotel.</p>
+                <div class="velona-footer__social" aria-label="Social media">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">◎</a>
+                    <a href="#" aria-label="X">X</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                    <a href="#" aria-label="TikTok">♪</a>
+                </div>
+            </section>
+
+            <nav aria-label="Footer quick links">
+                <h3>Quick Links</h3>
+                <ul class="velona-footer__links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <section aria-label="Hotel services">
+                <h3>Our Services</h3>
+                <ul class="velona-footer__services">
+                    <li><span class="velona-footer__service-icon">▰</span><span>Premium Rooms</span></li>
+                    <li><span class="velona-footer__service-icon">♨</span><span>Fine Dining</span></li>
+                    <li><span class="velona-footer__service-icon">❧</span><span>Spa &amp; Wellness</span></li>
+                    <li><span class="velona-footer__service-icon">♒</span><span>Swimming Pool</span></li>
+                    <li><span class="velona-footer__service-icon">◉</span><span>Free Wi-Fi</span></li>
+                </ul>
+            </section>
+
+            <section aria-label="Contact and newsletter">
+                <h3>Contact Us</h3>
+                <ul class="velona-footer__contact">
+                    <li><span class="velona-footer__contact-icon">●</span><span>123 Luxury Avenue,<br>Abeokuta, Ogun State, Nigeria</span></li>
+                    <li><span class="velona-footer__contact-icon">☎</span><span>+234 0811 153 2261<br>+234 0907 654 3210</span></li>
+                    <li><span class="velona-footer__contact-icon">✉</span><a href="mailto:info@velonahotel.com">info@velonahotel.com</a></li>
+                </ul>
+                <form class="velona-footer__newsletter">
+                    <h3>Subscribe Newsletter</h3>
+                    <p>Get the latest updates and offers.</p>
+                    <div class="velona-footer__subscribe">
+                        <input type="email" aria-label="Email address" placeholder="Your Email Address">
+                        <button type="submit">Subscribe</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="velona-footer__bottom">
+            <p>&copy; 2026 Velona Hotel. All Rights Reserved.</p>
+            <p class="velona-footer__motto">STAY • RELAX • ENJOY</p>
+            <p class="velona-footer__legal"><a href="legal.html#privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="legal.html#terms">Terms &amp; Conditions</a></p>
+        </div>
+        <a class="velona-footer__top" href="#" aria-label="Back to top">⌃</a>
+    </footer>
+
+    <a class="support-chat-fab" href="messages.html" aria-label="Chat with the hotel admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z" />
+            <path d="M8 11h8M8 14h5" />
+        </svg>
+        <span>Chat with admin</span>
+        <span class="support-unread-badge" data-support-unread hidden>0</span>
+    </a>
+
+    <script type="module" src="site-shell.js"></script>
+    <script type="module">
+        import {
+            deleteCurrentAccount,
+            getAuthErrorMessage,
+            getCurrentUser,
+            logout,
+            monitorForcedSignOut,
+            updateProfilePicture
+        } from "./auth.js";
+
+        const navLinks = document.querySelectorAll("header nav a");
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.forEach((navLink) => navLink.removeAttribute("aria-current"));
+                link.setAttribute("aria-current", "page");
+            });
+        });
+
+        document.querySelector(".velona-footer__newsletter").addEventListener("submit", (event) => {
+            event.preventDefault();
+        });
+
+        const profileSignIn = document.getElementById("profileSignIn");
+        const profileMenu = document.getElementById("profileMenu");
+        const profileAvatar = document.getElementById("profileAvatar");
+        const profilePanelAvatar = document.getElementById("profilePanelAvatar");
+        const profileName = document.getElementById("profileName");
+        const profileEmail = document.getElementById("profileEmail");
+        const profilePanelName = document.getElementById("profilePanelName");
+        const profilePanelEmail = document.getElementById("profilePanelEmail");
+        const profileMessage = document.getElementById("profileMessage");
+        const profilePhotoInput = document.getElementById("profilePhotoInput");
+        const changePhotoButton = document.getElementById("changePhotoButton");
+        const logoutButton = document.getElementById("logoutButton");
+        const deleteAccountButton = document.getElementById("deleteAccountButton");
+        monitorForcedSignOut(() => window.location.replace("welcome.html"));
+
+        async function updateAccountProfile() {
+            try {
+                const user = await getCurrentUser();
+                profileSignIn.hidden = Boolean(user);
+                profileMenu.hidden = !user;
+                if (!user) {
+                    return;
+                }
+
+                profileName.textContent = user.fullName;
+                profileEmail.textContent = user.email;
+                profilePanelName.textContent = user.fullName;
+                profilePanelEmail.textContent = user.email;
+                renderProfileAvatar(profileAvatar, user);
+                renderProfileAvatar(profilePanelAvatar, user);
+            } catch (error) {
+                console.error("Could not load the saved account.", error);
+                profileSignIn.hidden = false;
+                profileSignIn.lastElementChild.textContent = "Account unavailable";
+                profileMenu.hidden = true;
+                profileMessage.textContent = getAuthErrorMessage(error);
+            }
+        }
+
+        function renderProfileAvatar(avatar, user) {
+            avatar.replaceChildren();
+            if (user.profilePicture) {
+                avatar.classList.remove("profile__avatar--initials");
+                avatar.classList.add("profile__avatar--photo");
+                const image = new Image();
+                image.src = user.profilePicture;
+                image.alt = "";
+                avatar.append(image);
+                return;
+            }
+
+            avatar.classList.remove("profile__avatar--photo");
+            avatar.classList.add("profile__avatar--initials");
+            avatar.textContent = user.fullName
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((part) => part.charAt(0).toUpperCase())
+                .join("");
+        }
+
+        // Decode the chosen local image before resizing it for browser storage.
+        function readImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.addEventListener("load", () => {
+                    if (typeof reader.result !== "string") {
+                        reject(new Error("Could not read the selected photo."));
+                        return;
+                    }
+
+                    const image = new Image();
+                    image.addEventListener("load", () => resolve(image), { once: true });
+                    image.addEventListener("error", () => reject(new Error("The selected file is not a supported image.")), { once: true });
+                    image.src = reader.result;
+                }, { once: true });
+                reader.addEventListener("error", () => reject(new Error("Could not read the selected photo.")), { once: true });
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Keep profile photos small enough to store with this demo account.
+        async function prepareProfilePhoto(file) {
+            if (!file.type.startsWith("image/")) {
+                throw new Error("Choose an image file for your profile photo.");
+            }
+            if (file.size > 8 * 1024 * 1024) {
+                throw new Error("Choose an image smaller than 8 MB.");
+            }
+
+            const image = await readImageFile(file);
+            const maxDimension = 512;
+            const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(image.naturalWidth * scale);
+            canvas.height = Math.round(image.naturalHeight * scale);
+            const context = canvas.getContext("2d");
+            if (!context) {
+                throw new Error("Your browser could not process the selected photo.");
+            }
+
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL("image/jpeg", 0.82);
+        }
+
+        changePhotoButton.addEventListener("click", () => profilePhotoInput.click());
+
+        profilePhotoInput.addEventListener("change", async () => {
+            const [file] = profilePhotoInput.files;
+            if (!file) {
+                return;
+            }
+
+            changePhotoButton.disabled = true;
+            profileMessage.textContent = "";
+            try {
+                const profilePicture = await prepareProfilePhoto(file);
+                await updateProfilePicture(profilePicture);
+                await updateAccountProfile();
+                profileMessage.textContent = "Profile photo updated.";
+            } catch (error) {
+                console.error("Could not update the profile photo.", error);
+                profileMessage.textContent = getAuthErrorMessage(error);
+            } finally {
+                profilePhotoInput.value = "";
+                changePhotoButton.disabled = false;
+            }
+        });
+
+        logoutButton.addEventListener("click", async () => {
+            try {
+                await logout();
+                window.location.replace("welcome.html");
+            } catch (error) {
+                console.error("Could not sign out.", error);
+                profileMessage.textContent = getAuthErrorMessage(error);
+            }
+        });
+
+        deleteAccountButton.addEventListener("click", async () => {
+            if (!window.confirm("Delete your account and its saved profile photo? This cannot be undone.")) {
+                return;
+            }
+
+            try {
+                await deleteCurrentAccount();
+                window.location.replace("welcome.html");
+            } catch (error) {
+                console.error("Could not delete the account.", error);
+                profileMessage.textContent = getAuthErrorMessage(error);
+            }
+        });
+
+        updateAccountProfile();
+
+        const footer = document.querySelector(".velona-footer");
+        if ("IntersectionObserver" in window) {
+            const footerObserver = new IntersectionObserver((entries, observer) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    footer.classList.add("is-visible");
+                    observer.disconnect();
+                }
+            }, { threshold: 0.12 });
+            footerObserver.observe(footer);
+        } else {
+            footer.classList.add("is-visible");
+        }
+    </script>
+
+</body>
+
+</html>
