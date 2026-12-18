@@ -124,6 +124,7 @@
             login,
             register
         } from "./auth.js";
+        import { getSupabaseClient } from "./supabase-client.js";
 
         const requestedNext = new URLSearchParams(window.location.search).get("next");
         let nextPage = "index.html";
@@ -211,14 +212,19 @@
                         if (password !== formData.get("confirmPassword")) {
                             throw new Error("Your passwords do not match.");
                         }
+                        const emailRedirectTo = new URL("signUp.html", window.location.href);
+                        if (nextPage !== "index.html") {
+                            emailRedirectTo.searchParams.set("next", nextPage);
+                        }
                         const result = await register({
                             fullName: formData.get("fullName"),
                             email: formData.get("email"),
                             phone: formData.get("phone"),
-                            password
+                            password,
+                            emailRedirectTo: emailRedirectTo.href
                         });
                         if (result.needsEmailConfirmation) {
-                            status.textContent = "Account created. Check your email to confirm it, then sign in.";
+                            status.textContent = "Account created. Check your email and click the confirmation link to activate your account.";
                             submitButton.disabled = false;
                             return;
                         }
@@ -241,6 +247,49 @@
                 }
             });
         });
+
+        const callbackQuery = new URLSearchParams(window.location.search);
+        const callbackHash = new URLSearchParams(window.location.hash.slice(1));
+        const hasConfirmationError = callbackQuery.has("error")
+            || callbackQuery.has("error_code")
+            || callbackHash.has("error")
+            || callbackHash.has("error_code");
+        const confirmationError = callbackQuery.get("error_description")
+            || callbackHash.get("error_description");
+        const isAuthCallback = callbackQuery.has("code")
+            || callbackQuery.has("error")
+            || callbackHash.has("access_token")
+            || callbackHash.has("error");
+
+        if (hasConfirmationError) {
+            document.querySelector(".signup-panel .auth-status").textContent =
+                confirmationError
+                    ? "This confirmation link could not be used. It may have expired; sign up again to request a new one."
+                    : "This confirmation link could not be used. Please try signing up again.";
+        } else if (isAuthCallback) {
+            try {
+                const supabase = await getSupabaseClient();
+                const { data, error } = await supabase.auth.getSession();
+                if (error) {
+                    throw error;
+                }
+
+                if (data.session) {
+                    document.querySelector(".signup-panel .auth-status").textContent =
+                        "Email confirmed. Your account is ready.";
+                    window.setTimeout(() => window.location.assign(nextPage), 900);
+                } else {
+                    document.querySelector('[data-panel="login"]').click();
+                    window.setTimeout(() => {
+                        document.querySelector(".login-panel .auth-status").textContent =
+                            "Email confirmed. Your account is ready. Sign in to continue.";
+                    }, 180);
+                }
+            } catch (error) {
+                document.querySelector(".signup-panel .auth-status").textContent =
+                    getAuthErrorMessage(error);
+            }
+        }
 
     </script>
 </body>

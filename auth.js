@@ -6,7 +6,7 @@ export function isAdminEmail(email) {
     return typeof email === "string" && email.trim().toLowerCase() === ADMIN_EMAIL;
 }
 
-export async function register({ fullName, email, phone, password }) {
+export async function register({ fullName, email, phone, password, emailRedirectTo }) {
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedName = fullName.trim();
     if (!normalizedName) {
@@ -24,7 +24,8 @@ export async function register({ fullName, email, phone, password }) {
         email: normalizedEmail,
         password,
         options: {
-            data: { full_name: normalizedName, phone: phone.trim() }
+            data: { full_name: normalizedName, phone: phone.trim() },
+            emailRedirectTo
         }
     });
     if (error) {
