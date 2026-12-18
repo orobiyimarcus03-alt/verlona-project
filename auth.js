@@ -1,6 +1,7 @@
 import { getSupabaseClient } from "./supabase-client.js";
 
 export const ADMIN_EMAIL = "orobiyimarcus03@gmail.com";
+const PUBLIC_SITE_URL = "https://verlona-project.vercel.app/";
 
 export function isAdminEmail(email) {
     return typeof email === "string" && email.trim().toLowerCase() === ADMIN_EMAIL;
@@ -36,6 +37,23 @@ export async function register({ fullName, email, phone, password, emailRedirect
     }
 
     return { needsEmailConfirmation: !data.session };
+}
+
+export async function resendSignupConfirmation(email, emailRedirectTo) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
+        throw new Error("Enter the email address you used to sign up.");
+    }
+
+    const supabase = await getSupabaseClient();
+    const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: normalizedEmail,
+        options: { emailRedirectTo }
+    });
+    if (error) {
+        throw error;
+    }
 }
 
 export async function login(email, password) {
@@ -172,14 +190,30 @@ export function monitorForcedSignOut(onSignedOut) {
 }
 
 export function getAuthErrorMessage(error) {
+    const message = error instanceof Error
+        ? error.message
+        : error && typeof error === "object" && "message" in error
+            && typeof error.message === "string"
+            ? error.message
+            : "";
+    const code = error && typeof error === "object" && "code" in error
+        && typeof error.code === "string"
+        ? error.code
+        : "";
+
     if (
-        error instanceof Error
-        && /email rate limit exceeded|over_email_send_rate_limit/i.test(
-            `${error.message} ${error.code || ""}`
-        )
+        /email rate limit exceeded|over_email_send_rate_limit/i.test(`${message} ${code}`)
     ) {
         return "We couldn't send a confirmation email right now because the email service reached its limit. Please wait and try again later.";
     }
 
-    return error instanceof Error ? error.message : "Something went wrong. Please try again.";
+    return message || "Something went wrong. Please try again.";
+}
+
+export function getConfirmationRedirectUrl(nextPage = "index.html") {
+    const redirectUrl = new URL("signUp.html", PUBLIC_SITE_URL);
+    if (nextPage !== "index.html") {
+        redirectUrl.searchParams.set("next", nextPage);
+    }
+    return redirectUrl.href;
 }

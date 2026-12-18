@@ -111,6 +111,9 @@
                     <b aria-hidden="true">›</b>
                 </button>
                 <p class="auth-status" role="status" aria-live="polite"></p>
+                <button class="auth-resend" id="resendConfirmation" type="button" hidden>
+                    Resend confirmation email
+                </button>
 
                 <p class="tagline">Better Stays. A Greater You.</p>
             </div>
@@ -122,10 +125,16 @@
             isAdminEmail,
             getAuthErrorMessage,
             login,
-            register
+            register,
+            resendSignupConfirmation,
+            getConfirmationRedirectUrl
         } from "./auth.js";
         import { getSupabaseClient } from "./supabase-client.js";
 
+        const signupPanel = document.querySelector(".signup-panel");
+        const signupStatus = signupPanel.querySelector(".auth-status");
+        const signupEmailInput = signupPanel.querySelector('[name="email"]');
+        const resendButton = document.getElementById("resendConfirmation");
         const requestedNext = new URLSearchParams(window.location.search).get("next");
         let nextPage = "index.html";
         if (requestedNext) {
@@ -212,19 +221,16 @@
                         if (password !== formData.get("confirmPassword")) {
                             throw new Error("Your passwords do not match.");
                         }
-                        const emailRedirectTo = new URL("signUp.html", window.location.href);
-                        if (nextPage !== "index.html") {
-                            emailRedirectTo.searchParams.set("next", nextPage);
-                        }
                         const result = await register({
                             fullName: formData.get("fullName"),
                             email: formData.get("email"),
                             phone: formData.get("phone"),
                             password,
-                            emailRedirectTo: emailRedirectTo.href
+                            emailRedirectTo: getConfirmationRedirectUrl(nextPage)
                         });
                         if (result.needsEmailConfirmation) {
                             status.textContent = "Account created. Check your email and click the confirmation link to activate your account.";
+                            resendButton.hidden = false;
                             submitButton.disabled = false;
                             return;
                         }
@@ -243,9 +249,37 @@
                     window.location.assign(nextPage);
                 } catch (error) {
                     status.textContent = getAuthErrorMessage(error);
+                    if (
+                        form.classList.contains("signup-panel")
+                        && /already registered|email.*confirm|confirm.*email|rate limit|over_email_send_rate_limit/i
+                            .test(`${error?.message ?? ""} ${error?.code ?? ""}`)
+                    ) {
+                        resendButton.hidden = false;
+                    }
                     submitButton.disabled = false;
                 }
             });
+        });
+
+        resendButton.addEventListener("click", async () => {
+            if (!signupEmailInput.reportValidity()) {
+                return;
+            }
+
+            resendButton.disabled = true;
+            signupStatus.textContent = "Requesting a new confirmation email…";
+            try {
+                await resendSignupConfirmation(
+                    signupEmailInput.value,
+                    getConfirmationRedirectUrl(nextPage)
+                );
+                signupStatus.textContent =
+                    "If this address has an unconfirmed account, a new link is on its way. Check your inbox and spam folder.";
+            } catch (error) {
+                signupStatus.textContent = getAuthErrorMessage(error);
+            } finally {
+                resendButton.disabled = false;
+            }
         });
 
         const callbackQuery = new URLSearchParams(window.location.search);
@@ -262,10 +296,13 @@
             || callbackHash.has("error");
 
         if (hasConfirmationError) {
-            document.querySelector(".signup-panel .auth-status").textContent =
-                confirmationError
-                    ? "This confirmation link could not be used. It may have expired; sign up again to request a new one."
-                    : "This confirmation link could not be used. Please try signing up again.";
+            const expired = /otp_expired|expired/i.test(
+                `${callbackQuery.get("error_code") ?? ""} ${confirmationError ?? ""}`
+            );
+            signupStatus.textContent = expired
+                ? "This confirmation link has expired. Enter your email above and request a new link."
+                : "This confirmation link could not be used. Please try signing up again.";
+            resendButton.hidden = !expired;
         } else if (isAuthCallback) {
             try {
                 const supabase = await getSupabaseClient();
