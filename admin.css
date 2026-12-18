@@ -44,14 +44,14 @@
 }
 
 html {
-    min-width: 320px;
+    min-width: 0;
     min-height: 100%;
     background: var(--admin-bg);
     scroll-behavior: smooth;
 }
 
 body {
-    min-width: 320px;
+    min-width: 0;
     min-height: 100vh;
     margin: 0;
     color: var(--admin-text);
@@ -106,7 +106,7 @@ select:focus-visible {
     padding: 32px 20px;
     background:
         linear-gradient(90deg, rgba(6, 8, 10, 0.9), rgba(7, 9, 12, 0.52)),
-        url("asset/Velona Hotel Grand Reception Lobby.png") center / cover no-repeat;
+        url("asset/Velona Hotel Grand Reception Lobby.webp") center / cover no-repeat;
 }
 
 .admin-login__brand {
@@ -582,7 +582,7 @@ select:focus-visible {
     border-radius: 18px;
     background:
         linear-gradient(90deg, rgba(8, 9, 11, 0.96) 0%, rgba(8, 9, 11, 0.84) 22%, rgba(8, 9, 11, 0.26) 59%, rgba(8, 9, 11, 0.02) 100%),
-        url("asset/Velona Hotel Grand Reception Lobby.png") center 52% / cover no-repeat;
+        url("asset/Velona Hotel Grand Reception Lobby.webp") center 52% / cover no-repeat;
 }
 
 .admin-hero__copy {

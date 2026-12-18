@@ -14,7 +14,7 @@ body {
     background:
         linear-gradient(90deg, rgba(8, 24, 38, 0.72) 0%, rgba(12, 34, 48, 0.48) 45%, rgba(8, 25, 39, 0.16) 100%),
         linear-gradient(0deg, rgba(5, 20, 32, 0.3), rgba(18, 38, 58, 0.12)),
-        url("asset/Moody Twilight Villa Reflections.png") center 48% / cover no-repeat;
+        url("asset/Moody Twilight Villa Reflections.webp") center 48% / cover no-repeat;
     background-attachment: fixed;
 }
 
@@ -208,7 +208,7 @@ main p {
         background:
             linear-gradient(90deg, rgba(8, 24, 38, 0.76), rgba(12, 34, 48, 0.44)),
             linear-gradient(0deg, rgba(5, 20, 32, 0.3), rgba(18, 38, 58, 0.12)),
-            url("asset/Moody Twilight Villa Reflections.png") 58% center / cover no-repeat;
+            url("asset/Moody Twilight Villa Reflections.webp") 58% center / cover no-repeat;
         background-attachment: scroll;
     }
 

@@ -11,7 +11,7 @@ body {
     background:
         linear-gradient(90deg, rgba(8, 24, 38, 0.82) 0%, rgba(12, 34, 48, 0.46) 46%, rgba(8, 25, 39, 0.12) 100%),
         linear-gradient(0deg, rgba(12, 20, 25, 0.34), transparent 55%),
-        url("asset/Luxury Hotel Suite at Night.png") center 48% / cover no-repeat;
+        url("asset/Luxury Hotel Suite at Night.webp") center 48% / cover no-repeat;
     background-attachment: fixed;
     display: flex;
     align-items: center;
@@ -52,12 +52,12 @@ header > img {
 
 /* Large responsive headline and its secondary accent word. */
 header > h2 {
-    font-family: "Agbalumo", serif;
+    font-family: "Nunito", sans-serif;
     font-size: clamp(40px, 4.5vw, 64px);
-    font-weight: 400;
+    font-weight: 800;
     color: white;
     line-height: 1.08;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     opacity: 0;
     animation: entranceUp 800ms cubic-bezier(0.22, 1, 0.36, 1) 320ms forwards;
 }
@@ -234,12 +234,17 @@ header > p {
 
 /* Stack the labeled input controls with consistent spacing. */
 .inputs {
+    width: 100%;
+    min-width: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 11px;
 }
 
 /* Icon, input, and optional password-visibility control share one field shell. */
 .input-shell {
+    width: 100%;
+    min-width: 0;
     height: 58px;
     display: flex;
     align-items: center;
@@ -373,15 +378,15 @@ header > p {
     text-align: center;
 }
 
-/* On phones, stack the page and let the form fill the available width. */
-@media (max-width: 700px) {
+/* On phones and small tablets, stack the page and let the form fill the available width. */
+@media (max-width: 900px) {
     body {
         display: block;
         min-height: 100vh;
         padding: 18px 14px;
         background:
             linear-gradient(180deg, rgba(8, 24, 38, 0.38), rgba(12, 34, 48, 0.58)),
-            url("asset/Luxury Hotel Suite at Night.png") 58% center / cover no-repeat;
+            url("asset/Luxury Hotel Suite at Night.webp") 58% center / cover no-repeat;
         background-attachment: scroll;
     }
 
@@ -418,7 +423,7 @@ header > p {
         height: 54px;
     }
 
-    /* Keep the brand rules valid if the header is shown at a narrow width. */
+    /* Keep the brand rules valid if the header is shown on a small screen. */
     header > img {
         height: 150px;
         margin-bottom: 12px;
