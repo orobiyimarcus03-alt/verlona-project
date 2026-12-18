@@ -137,6 +137,7 @@ main>p {
 }
 
 .home-booking-link {
+    font-family: "Nunito", system-ui, sans-serif;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -307,6 +308,8 @@ main>p {
 }
 
 .roomHdns>p {
+    color: rgba(245, 242, 235, 0.72);
+    font-family: "Nunito", system-ui, sans-serif;
     margin: 0px 52px;
     font-size: 16px;
     font-family: "Akaya Kanadaka", system-ui;

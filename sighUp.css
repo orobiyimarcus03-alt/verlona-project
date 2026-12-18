@@ -434,6 +434,44 @@ header > p {
     }
 }
 
+@media (max-width: 380px) {
+    .signUp-card {
+        padding-inline: 16px;
+        border-radius: 24px;
+    }
+
+    .input-shell {
+        gap: 0;
+        padding-inline: 12px;
+    }
+
+    .input-shell > svg {
+        display: none;
+    }
+
+    .eye-button {
+        flex: 0 0 34px;
+    }
+
+    .terms {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .signup-button {
+        height: 60px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+    main {
+        min-height: 0;
+        place-items: start center;
+        padding-block: 8px;
+    }
+}
+
 /* Respect the operating system's reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
     *,
