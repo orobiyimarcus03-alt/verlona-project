@@ -1,0 +1,28 @@
+// Shared room catalog and sample nightly rates for the rooms and booking pages.
+window.VELONA_ROOMS = [
+    { name: "Panorama Suite", description: "A softly lit retreat with elegant details and a welcoming feel.", price: 120000 },
+    { name: "Twilight Villa", description: "A peaceful hideaway designed for a slower, more relaxing stay.", price: 170000 },
+    { name: "Deluxe King Room", description: "A spacious classic with a comfortable king-bed layout.", price: 65000 },
+    { name: "Grand Corner Suite", description: "A bright corner retreat with room to settle in and unwind.", price: 95000 },
+    { name: "Garden View Room", description: "A calm, nature-inspired space for a restful getaway.", price: 60000 },
+    { name: "Executive King", description: "A polished room combining thoughtful design and everyday comfort.", price: 80000 },
+    { name: "Velona Signature Suite", description: "A refined suite with a warm palette and graceful finishes.", price: 135000 },
+    { name: "Parkside Retreat", description: "A relaxing escape with a fresh, airy atmosphere.", price: 85000 },
+    { name: "Classic Twin Room", description: "A timeless room arranged for a comfortable shared stay.", price: 50000 },
+    { name: "Ambassador Suite", description: "An inviting suite with generous space and a sophisticated mood.", price: 150000 },
+    { name: "Sunrise Deluxe", description: "A bright and welcoming room made for easy mornings.", price: 70000 },
+    { name: "The Residence", description: "A home-inspired retreat with an understated, elegant style.", price: 155000 },
+    { name: "Horizon Suite", description: "A serene suite with a spacious feel and modern touches.", price: 110000 },
+    { name: "Pearl Room", description: "A softly styled room with a quiet, restful character.", price: 55000 },
+    { name: "Royal King Suite", description: "A grand-feeling stay with a comfortable and considered layout.", price: 145000 },
+    { name: "Serenity Room", description: "A peaceful room with soothing tones and a relaxed atmosphere.", price: 65000 },
+    { name: "Metropolitan Suite", description: "A contemporary city stay with sleek, polished details.", price: 105000 },
+    { name: "Willow Twin Room", description: "A tranquil twin room with a light, welcoming design.", price: 50000 },
+    { name: "Amber Deluxe", description: "A warm-toned retreat with a comfortable, relaxed feel.", price: 75000 },
+    { name: "Skyline King", description: "A modern king room with clean lines and a calm ambience.", price: 90000 },
+    { name: "Luna Suite", description: "A cozy suite with a soft palette and intimate atmosphere.", price: 100000 },
+    { name: "Grand Deluxe Room", description: "A spacious and versatile room for a comfortable visit.", price: 85000 },
+    { name: "Terrace Suite", description: "A relaxed suite with a graceful, resort-inspired style.", price: 125000 },
+    { name: "Ivory King Room", description: "A classic king room with a bright, elegant finish.", price: 60000 },
+    { name: "Velona Penthouse", description: "A distinctive top-tier retreat with a luxurious, airy feel.", price: 200000 }
+];

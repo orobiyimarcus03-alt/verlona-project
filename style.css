@@ -1,0 +1,2883 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent protected page content from appearing before the account check finishes. */
+html.auth-checking body {
+    visibility: hidden;
+}
+
+/* Smoothly animate supported same-site page navigations. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: page-leave 180ms ease-in both;
+}
+
+::view-transition-new(root) {
+    animation: page-enter 260ms ease-out both;
+}
+
+@keyframes page-leave {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Soft entrance effect used for headings, cards, and page content. */
+@keyframes welcome-reveal {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+body {
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.558)),
+        url(asset/Velona\ Hotel\ Grand\ Reception\ Lobby.png),
+        rgba(0, 0, 0, 0.897);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 70vh;
+    color: white;
+}
+
+header {
+    margin: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 5px 15px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 10px black, inset 0 0 5px white;
+}
+
+header>img {
+    height: 90px;
+}
+
+header>nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav>a {
+    color: white;
+    font-family: "Akaya Kanadaka", cursive;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+nav>a:focus,
+nav>a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-color: blue;
+    transform: scale(1.1);
+    transition: all 0.5s ease;
+}
+
+.profile {
+    background-color: rgb(255, 145, 0);
+    height: 60px;
+    width: 6dvh;
+    border-radius: 50%;
+}
+
+.profile>img {
+    height: 50px;
+    margin-left: 4px;
+}
+
+/* main  */
+
+main {
+    margin: 70px 150px;
+}
+
+main>h1 {
+    font-size: 80px;
+    font-family: "Akaya Kanadaka", cursive;
+    color: powderblue;
+}
+
+main>p {
+    font-size: 27px;
+    font-family: "Akaya Kanadaka", system-ui;
+
+}
+
+.home-booking-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 30px;
+    margin-top: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    background: rgba(15, 20, 32, 0.25);
+    box-shadow: inset 0 0 5px white, 0 0 10px black;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: "Akaya Kanadaka", system-ui;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+.home-booking-link:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 20, 32, 0.48);
+}
+
+.home-booking-link:focus-visible {
+    outline: 3px solid #f2bf64;
+    outline-offset: 4px;
+}
+
+.direction {
+    animation: direct 1s ease-in-out infinite;
+    font-size: 25px;
+}
+
+@keyframes direct {
+    50% {
+        opacity: 0.55;
+    }
+}
+
+.advts {
+    width: 100%;
+    margin-top: 200px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 40px;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025), transparent),
+        rgba(20, 19, 31, 0.82);
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+.advts article {
+    min-height: 68px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.advts article:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(transparent, rgba(179, 194, 224, 0.34), transparent);
+}
+
+.featureIcon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    fill: none;
+    stroke: #f7bd4b;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 5px 7px rgba(247, 189, 75, 0.14));
+}
+
+.advts h2 {
+    font-family: "Nunito", sans-serif;
+    font-size: 18px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.advts p {
+    margin-top: 6px;
+    color: rgba(236, 240, 247, 0.68);
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    main {
+        margin-inline: 60px;
+    }
+
+    .serviceChoices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-page {
+        margin-top: 48px;
+    }
+
+    .advts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 0;
+    }
+
+    .advts article:nth-child(2)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        margin: 50px 20px;
+    }
+
+    main>h1 {
+        font-size: 52px;
+    }
+
+    .advts {
+        grid-template-columns: 1fr;
+        margin-top: 45px;
+        padding: 14px 18px;
+    }
+
+    .advts article {
+        padding: 12px 8px;
+    }
+
+    .advts article:not(:last-child)::after {
+        right: 8px;
+        left: 8px;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        height: 1px;
+    }
+}
+
+/* room  */
+
+.rooms{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.roomHdns>h1 {
+    margin: 0px 50px;
+    font-size: 50px;
+    font-family: "Akaya Kanadaka", system-ui;
+}
+
+.roomHdns>p {
+    margin: 0px 52px;
+    font-size: 16px;
+    font-family: "Akaya Kanadaka", system-ui;
+}
+.view>a {
+    display: inline-block;
+    margin: 0px 100px;
+    padding: 10px 55px;
+    border-radius: 30px;
+    border: 3px solid rgb(243, 135, 12);
+    font-size: 19px;
+    font-family: "Akaya Kanadaka", system-ui;
+    background-color: black;
+    color: rgb(243, 135, 12);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.view>a:hover,
+.view>a:focus-visible {
+    transform: scale(1.1);
+}
+
+.view>a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+.rooms-page-intro {
+    padding: 48px 20px 0;
+    text-align: center;
+}
+
+body.rooms-background > header {
+    position: relative;
+    z-index: 40;
+}
+
+/* Slow gradient movement gives the room catalog a subtle animated backdrop. */
+.rooms-background {
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(35, 115, 142, 0.3), transparent 44%),
+        radial-gradient(ellipse at 85% 70%, rgba(166, 100, 40, 0.22), transparent 45%),
+        linear-gradient(135deg, #10131d, #17151d 55%, #101a20);
+    background-size: 180% 180%, 160% 160%, auto;
+    animation: rooms-background-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes rooms-background-drift {
+    from {
+        background-position: 0% 10%, 100% 90%, 50% 50%;
+    }
+
+    to {
+        background-position: 100% 80%, 0% 15%, 50% 50%;
+    }
+}
+
+.rooms-page-intro h1 {
+    color: powderblue;
+    font: 58px "Akaya Kanadaka", cursive;
+}
+
+.rooms-page-intro p {
+    margin-top: 8px;
+    color: rgba(245, 242, 235, 0.78);
+    font: 17px "Nunito", sans-serif;
+}
+
+.support-chat-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    color: #17202a;
+    background: linear-gradient(135deg, #f8d78e, #eab64f);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    font: 800 14px "Nunito", sans-serif;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.support-chat-fab:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.support-chat-fab:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.support-chat-fab svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+/* Layout for the dedicated Services page. */
+.services-page {
+    max-width: 1240px;
+    margin: 70px auto 80px;
+    padding: 0 30px;
+}
+
+.services-page-intro {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.services-page-intro h1 {
+    color: powderblue;
+    font: 58px "Akaya Kanadaka", cursive;
+}
+
+.services-page-intro p {
+    margin-top: 8px;
+    color: rgba(245, 242, 235, 0.78);
+    font: 17px "Nunito", sans-serif;
+}
+
+.serviceChoices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.service-card {
+    min-height: 210px;
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(38, 35, 44, 0.94), rgba(17, 18, 24, 0.94));
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+    transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(242, 191, 100, 0.55);
+}
+
+.service-card__number {
+    color: #e6b65f;
+    font: 700 12px "Nunito", sans-serif;
+    letter-spacing: 0.15em;
+}
+
+.service-card h2 {
+    margin-top: 16px;
+    color: #fffaf0;
+    font: 27px "Akaya Kanadaka", cursive;
+}
+
+.service-card p {
+    margin-top: 8px;
+    color: rgba(245, 242, 235, 0.72);
+    font: 15px/1.65 "Nunito", sans-serif;
+}
+
+.booking-page {
+    max-width: 1180px;
+    margin: 38px auto 80px;
+    padding: 0 32px;
+}
+
+.booking-background {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 90% 12%, rgba(45, 114, 132, 0.3), transparent 40%),
+        radial-gradient(ellipse at 4% 75%, rgba(160, 105, 46, 0.18), transparent 42%),
+        linear-gradient(140deg, #10131b, #171820 54%, #11191d);
+}
+
+.booking-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    color: rgba(245, 242, 235, 0.76);
+    font: 700 13px "Nunito", sans-serif;
+    text-decoration: none;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.booking-back:hover {
+    color: #f2bf64;
+    transform: translateX(-3px);
+}
+
+.booking-page-intro {
+    max-width: 760px;
+    margin: 0 0 28px;
+    text-align: left;
+}
+
+.booking-page-intro__eyebrow {
+    margin-bottom: 9px;
+    color: #e6b65f;
+    font: 700 11px "Nunito", sans-serif;
+    letter-spacing: 0.19em;
+}
+
+.booking-page-intro h1 {
+    color: #fffaf0;
+    font: clamp(42px, 5vw, 62px)/1.05 "Akaya Kanadaka", cursive;
+}
+
+.booking-page-intro p {
+    margin-top: 10px;
+    color: rgba(245, 242, 235, 0.78);
+    font: 15px/1.65 "Nunito", sans-serif;
+}
+
+.booking-panel {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    background: rgba(18, 19, 25, 0.9);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+}
+
+.booking-summary {
+    background: linear-gradient(145deg, rgba(53, 65, 77, 0.72), rgba(32, 34, 41, 0.9));
+}
+
+.booking-summary__image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+}
+
+.booking-summary__image::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+    content: "";
+}
+
+.booking-summary__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 180ms ease;
+}
+
+.booking-summary__details {
+    padding: 25px 30px 30px;
+}
+
+.booking-summary__eyebrow {
+    color: #e6b65f;
+    font: 700 11px "Nunito", sans-serif;
+    letter-spacing: 0.16em;
+}
+
+.booking-summary h2 {
+    margin-top: 14px;
+    color: #fffaf0;
+    font: 32px "Akaya Kanadaka", cursive;
+}
+
+.booking-summary__description {
+    margin-top: 10px;
+    color: rgba(245, 242, 235, 0.74);
+    font: 14px/1.7 "Nunito", sans-serif;
+}
+
+.booking-summary__prices {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.booking-summary__prices p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.booking-summary__prices span {
+    color: rgba(245, 242, 235, 0.62);
+    font: 600 12px "Nunito", sans-serif;
+}
+
+.booking-summary__prices strong {
+    color: #f2bf64;
+    font: 800 17px "Nunito", sans-serif;
+    text-align: right;
+}
+
+.booking-summary__prices p:last-child strong {
+    font-size: 15px;
+}
+
+.booking-summary__fineprint {
+    margin-top: 16px;
+    color: rgba(245, 242, 235, 0.56);
+    font: 11px/1.5 "Nunito", sans-serif;
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 18px;
+    padding: 34px;
+}
+
+.booking-form__intro h2 {
+    color: #fffaf0;
+    font: 27px "Akaya Kanadaka", cursive;
+}
+
+.booking-form__intro p {
+    margin-top: 5px;
+    color: rgba(245, 242, 235, 0.58);
+    font: 12px "Nunito", sans-serif;
+}
+
+.booking-form__field {
+    display: grid;
+    gap: 7px;
+    color: rgba(255, 255, 255, 0.9);
+    font: 700 13px "Nunito", sans-serif;
+}
+
+.booking-form__field--full,
+.booking-demo-note,
+.booking-status,
+.booking-form button {
+    grid-column: 1 / -1;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.055);
+    font: 14px "Nunito", sans-serif;
+    transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.booking-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.booking-form input:hover,
+.booking-form select:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: #e6b65f;
+    outline: none;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 3px rgba(230, 182, 95, 0.17);
+}
+
+.booking-form input[type="date"] {
+    color-scheme: dark;
+}
+
+.booking-form select option {
+    color: #171820;
+}
+
+.booking-demo-note {
+    margin: 0;
+    padding: 11px 13px;
+    border: 1px solid rgba(242, 191, 100, 0.18);
+    border-radius: 12px;
+    color: rgba(255, 225, 165, 0.88);
+    background: rgba(242, 191, 100, 0.06);
+    font: 12px/1.5 "Nunito", sans-serif;
+}
+
+.booking-form button {
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    color: #21180b;
+    background: linear-gradient(135deg, #f3ca74, #e6a83f);
+    font: 800 15px "Nunito", sans-serif;
+    cursor: pointer;
+    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.booking-form button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(230, 168, 63, 0.2);
+}
+
+.booking-form button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.booking-form .booking-status.is-error {
+    color: #ffaaa0;
+}
+
+.booking-form button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.booking-status {
+    margin: 0;
+    color: #d9f3dc;
+    font: 13px/1.5 "Nunito", sans-serif;
+}
+
+/* Two-panel booking view: form at the left, selected room at the right. */
+.booking-page {
+    max-width: 1320px;
+    padding-inline: 28px;
+}
+
+.booking-page-intro {
+    max-width: 780px;
+}
+
+.booking-page-intro h1 {
+    max-width: 720px;
+    font-size: clamp(42px, 5vw, 60px);
+}
+
+.booking-panel {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 18px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.booking-form-panel,
+.booking-summary {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 23px;
+    background: linear-gradient(145deg, rgba(38, 38, 42, 0.97), rgba(20, 20, 23, 0.97));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.booking-form-panel {
+    padding: 24px;
+}
+
+.booking-form__heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.booking-form__icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    flex: 0 0 44px;
+    place-items: center;
+    border-radius: 12px;
+    color: #f0a078;
+    background: rgba(207, 112, 78, 0.18);
+}
+
+.booking-form__icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.booking-form__heading h2 {
+    color: #fff;
+    font: 800 21px "Nunito", sans-serif;
+}
+
+.booking-form__heading p {
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.66);
+    font: 13px "Nunito", sans-serif;
+}
+
+.booking-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 20px 0 0;
+}
+
+.booking-form__dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.booking-form__preferences {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.booking-form__field {
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.85);
+    font: 600 12px "Nunito", sans-serif;
+}
+
+.booking-form__field > span {
+    padding-left: 2px;
+}
+
+.booking-form input,
+.booking-form select {
+    min-height: 51px;
+    padding: 10px 13px;
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: 13px;
+    background-color: rgba(255, 255, 255, 0.045);
+    font-size: 13px;
+}
+
+.booking-form__dates input {
+    padding-inline: 9px;
+}
+
+.booking-form input[type="date"] {
+    color-scheme: dark;
+}
+
+.booking-total {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 2px;
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.booking-total > div {
+    display: grid;
+    gap: 3px;
+}
+
+.booking-total strong {
+    color: #fff;
+    font: 800 16px "Nunito", sans-serif;
+}
+
+.booking-total span {
+    color: rgba(255, 255, 255, 0.62);
+    font: 11px "Nunito", sans-serif;
+}
+
+.booking-total > strong {
+    color: #df8966;
+    font-size: 28px;
+}
+
+.booking-form .booking-demo-note {
+    padding: 0;
+    border: 0;
+    color: rgba(255, 255, 255, 0.57);
+    background: none;
+    font-size: 11px;
+}
+
+.booking-payment-instructions {
+    grid-column: 1 / -1;
+    padding: 13px 15px;
+    border: 1px solid rgba(242, 191, 100, 0.25);
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(242, 191, 100, 0.07);
+    font: 12px/1.5 "Nunito", sans-serif;
+}
+
+.booking-payment-instructions h3 {
+    margin: 0 0 5px;
+    color: #ffe0aa;
+    font-size: 14px;
+}
+
+.booking-payment-instructions p {
+    margin: 0;
+}
+
+.booking-bank-details {
+    display: grid;
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.booking-bank-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.booking-bank-details dt {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.booking-bank-details dd {
+    margin: 0;
+    color: #fff;
+    font-weight: 800;
+    text-align: right;
+}
+
+.booking-payment-instructions .booking-transfer-total {
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.booking-transfer-total strong {
+    color: #ffe0aa;
+}
+
+.booking-form .booking-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #d77f5e, #b95f43);
+    box-shadow: 0 8px 20px rgba(185, 95, 67, 0.2);
+}
+
+.booking-form .booking-submit:hover {
+    background: linear-gradient(135deg, #e18b68, #c56849);
+}
+
+.booking-form .booking-status {
+    color: #ffe0aa;
+}
+
+.booking-secure {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.56);
+    font: 11px "Nunito", sans-serif;
+    text-align: center;
+}
+
+.booking-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(76px, 1.05fr);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    height: 280px;
+    padding: 14px 14px 0;
+}
+
+.booking-gallery__main {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.booking-gallery__thumbs {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 0;
+}
+
+.booking-gallery__thumb {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    background: #222;
+    cursor: pointer;
+    opacity: 0.74;
+    transition: opacity 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.booking-gallery__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.booking-gallery__thumb:hover {
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.booking-gallery__thumb.is-active {
+    border-color: #df8966;
+    opacity: 1;
+}
+
+.booking-gallery__thumb:focus-visible {
+    outline: 2px solid #f0a078;
+    outline-offset: 2px;
+}
+
+.booking-summary {
+    align-self: start;
+    padding: 0;
+    background: linear-gradient(145deg, rgba(39, 39, 42, 0.97), rgba(19, 19, 22, 0.97));
+}
+
+.booking-summary__details {
+    padding: 20px 22px 24px;
+}
+
+.booking-summary__title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.booking-summary__eyebrow {
+    font-size: 10px;
+}
+
+.booking-summary h2 {
+    margin-top: 5px;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.booking-summary__rate {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 2px;
+    justify-items: end;
+}
+
+.booking-summary__rate strong {
+    color: #f0a078;
+    font: 800 19px "Nunito", sans-serif;
+    white-space: nowrap;
+}
+
+.booking-summary__rate span {
+    color: rgba(255, 255, 255, 0.65);
+    font: 11px "Nunito", sans-serif;
+}
+
+.booking-summary__description {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .booking-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-summary {
+        order: -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .booking-page {
+        margin-top: 24px;
+        padding-inline: 16px;
+    }
+
+    .booking-page-intro h1 {
+        font-size: 43px;
+    }
+
+    .booking-form-panel {
+        padding: 19px 16px;
+    }
+
+    .booking-gallery {
+        height: 230px;
+        grid-template-columns: minmax(0, 2.7fr) minmax(66px, 1fr);
+        gap: 6px;
+        padding: 10px 10px 0;
+    }
+
+    .booking-summary__details {
+        padding: 18px 16px 20px;
+    }
+
+    .booking-summary__title-row {
+        flex-wrap: wrap;
+    }
+
+    .booking-summary__rate {
+        justify-items: start;
+    }
+
+    body.booking-background > header {
+        margin: 10px 12px;
+        padding-inline: 9px;
+    }
+
+    body.booking-background > header > img {
+        height: 56px;
+    }
+
+    body.booking-background > header > nav {
+        gap: 10px;
+    }
+
+    body.booking-background > header > nav > a {
+        font-size: 17px;
+    }
+
+    body.booking-background > header > .profile {
+        display: none;
+    }
+}
+
+/* Reveal the shared navigation and page content as the page opens. */
+header {
+    animation: welcome-reveal 650ms ease-out both;
+}
+
+main > h1,
+.rooms-page-intro h1,
+.services-page-intro h1,
+.booking-page-intro h1 {
+    animation: welcome-reveal 750ms cubic-bezier(0.2, 0.75, 0.25, 1) 80ms both;
+}
+
+main > p,
+.rooms-page-intro p,
+.services-page-intro p,
+.booking-page-intro p {
+    animation: welcome-reveal 750ms cubic-bezier(0.2, 0.75, 0.25, 1) 200ms both;
+}
+
+.home-booking-link,
+.advts,
+.service-card,
+.rooms-page .room-card {
+    animation: welcome-reveal 750ms cubic-bezier(0.2, 0.75, 0.25, 1) 300ms both;
+}
+
+.rooms-page .room-card:nth-child(2),
+.service-card:nth-child(2) {
+    animation-delay: 360ms;
+}
+
+.rooms-page .room-card:nth-child(3),
+.service-card:nth-child(3) {
+    animation-delay: 420ms;
+}
+
+.rooms-page .room-card:nth-child(4),
+.service-card:nth-child(4) {
+    animation-delay: 480ms;
+}
+
+.rooms-page .room-card:nth-child(5),
+.service-card:nth-child(5) {
+    animation-delay: 540ms;
+}
+
+.rooms-page .room-card:nth-child(n + 6) {
+    animation-delay: 600ms;
+}
+
+/* Room catalog grid; media queries below make it responsive. */
+.rooms-page .roomChoices {
+    margin-top: 36px;
+}
+
+/* Room cards */
+.roomChoices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin: 30px 60px 70px;
+}
+
+.room-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(38, 35, 44, 0.98), rgba(17, 18, 24, 0.98));
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.46);
+}
+
+.room-card__image {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+}
+
+.room-card__image::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.38));
+    content: "";
+}
+
+.room-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.room-card:hover .room-card__image img {
+    transform: scale(1.05);
+}
+
+.room-card__label {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    left: 16px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 30px;
+    background: rgba(18, 18, 22, 0.62);
+    color: #ffe0a0;
+    font: 600 12px "Nunito", sans-serif;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(8px);
+}
+
+.room-card__content {
+    padding: 22px 23px 24px;
+}
+
+.room-card__type {
+    color: #e6b65f;
+    font: 700 10px "Nunito", sans-serif;
+    letter-spacing: 0.16em;
+}
+
+.room-card__content h2 {
+    margin-top: 7px;
+    color: #fffaf0;
+    font: 25px "Akaya Kanadaka", cursive;
+}
+
+.room-card__content > p:not(.room-card__type) {
+    min-height: 48px;
+    margin-top: 8px;
+    color: rgba(245, 242, 235, 0.7);
+    font: 14px/1.65 "Nunito", sans-serif;
+}
+
+.room-card__content > p.room-card__price {
+    min-height: 0;
+    margin-top: 15px;
+    color: #f2bf64;
+    font: 800 17px "Nunito", sans-serif;
+}
+
+.room-card__price span {
+    color: rgba(245, 242, 235, 0.58);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.room-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    color: #f2bf64;
+    font: 700 14px "Nunito", sans-serif;
+    text-decoration: none;
+}
+
+.room-card__book {
+    padding: 9px 16px;
+    border: 1px solid rgba(242, 191, 100, 0.48);
+    border-radius: 24px;
+    background: rgba(242, 191, 100, 0.08);
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.room-card__book:hover {
+    background: rgba(242, 191, 100, 0.18);
+}
+
+.room-card__book[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.room-card__link span {
+    font-size: 19px;
+    transition: transform 180ms ease;
+}
+
+.room-card__link:hover span {
+    transform: translateX(4px);
+}
+
+.room-card__link:focus-visible {
+    outline: 2px solid #f2bf64;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Keep the pages still for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 1ms;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    header,
+    main > h1,
+    main > p,
+    .home-booking-link,
+    .advts,
+    .rooms-page-intro h1,
+    .rooms-page-intro p,
+    .services-page-intro h1,
+    .services-page-intro p,
+    .booking-page-intro h1,
+    .booking-page-intro p,
+    .room-card,
+    .service-card {
+        animation: none;
+    }
+
+    .rooms-background {
+        animation: none;
+    }
+
+    .room-card,
+    .room-card__image img,
+    .room-card__link span,
+    .home-booking-link,
+    .service-card,
+    .booking-back,
+    .booking-gallery__thumb,
+    .booking-form input,
+    .booking-form select,
+    .booking-submit,
+    .support-chat-fab {
+        transition: none;
+    }
+
+    .support-chat-fab:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .roomChoices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .roomChoices {
+        grid-template-columns: 1fr;
+        margin-inline: 20px;
+    }
+
+    .services-page {
+        margin-top: 48px;
+        padding-inline: 20px;
+    }
+
+    .services-page-intro h1 {
+        font-size: 46px;
+    }
+
+    .serviceChoices {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-page {
+        padding-inline: 20px;
+    }
+
+    .booking-page-intro h1 {
+        font-size: 44px;
+    }
+
+    .booking-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        padding: 0;
+    }
+
+    .booking-form-panel {
+        padding: 19px 16px;
+    }
+
+    .booking-form {
+        padding: 20px 0 0;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form__field--full,
+    .booking-demo-note,
+    .booking-status,
+    .booking-form button {
+        grid-column: auto;
+    }
+
+    .room-card__image {
+        height: 240px;
+    }
+}
+
+/* Velona hotel footer */
+.velona-footer {
+    position: relative;
+    margin-top: 70px;
+    color: #fff;
+    background: #0d1632;
+    font-family: "Nunito", sans-serif;
+}
+
+@keyframes footer-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes footer-top-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes footer-gold-glow {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(242, 195, 106, 0.08);
+    }
+    50% {
+        box-shadow: 0 10px 32px rgba(242, 195, 106, 0.28);
+    }
+}
+
+.velona-footer__hero {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background: #0d1632;
+}
+
+.velona-footer__hero::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    top: 178px;
+    height: 78px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: #0d1632;
+}
+
+.velona-footer.is-visible .velona-footer__hero::after {
+    animation: footer-reveal 700ms ease-out both;
+}
+
+.velona-footer__main {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr 1fr 1.15fr;
+    gap: 42px;
+    min-height: 330px;
+    margin-top: -4px;
+    padding: 20px 5% 38px;
+}
+
+.velona-footer__main > * {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.velona-footer.is-visible .velona-footer__main > * {
+    animation: footer-reveal 650ms ease-out both;
+}
+
+.velona-footer.is-visible .velona-footer__main > *:nth-child(2) {
+    animation-delay: 90ms;
+}
+
+.velona-footer.is-visible .velona-footer__main > *:nth-child(3) {
+    animation-delay: 180ms;
+}
+
+.velona-footer.is-visible .velona-footer__main > *:nth-child(4) {
+    animation-delay: 270ms;
+}
+
+.velona-footer__brand {
+    text-align: center;
+}
+
+.velona-footer__brand img {
+    width: 210px;
+    max-width: 100%;
+    height: 150px;
+    display: block;
+    object-fit: contain;
+    margin: 0 auto 5px;
+}
+
+.velona-footer__tagline {
+    margin-bottom: 18px;
+    color: #eee6cf;
+    font: italic 18px "Molle", serif;
+}
+
+.velona-footer__tagline-desc {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.velona-footer h3 {
+    margin: 28px 0 18px;
+    color: #f2c36a;
+    font: 700 21px Georgia, serif;
+}
+
+.velona-footer__links,
+.velona-footer__services,
+.velona-footer__contact {
+    list-style: none;
+}
+
+.velona-footer__links li + li,
+.velona-footer__services li + li {
+    margin-top: 12px;
+}
+
+.velona-footer__links a,
+.velona-footer__services span {
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+}
+
+.velona-footer__links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.velona-footer__links a::before {
+    content: "›";
+    color: #f2c36a;
+    font: 700 27px/12px Georgia, serif;
+}
+
+.velona-footer__links a:hover {
+    color: #f2c36a;
+    transform: translateX(5px);
+}
+
+.velona-footer__services li,
+.velona-footer__contact li {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    align-items: start;
+    gap: 10px;
+}
+
+.velona-footer__service-icon,
+.velona-footer__contact-icon {
+    color: #f2c36a;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.velona-footer__contact li + li {
+    margin-top: 10px;
+}
+
+.velona-footer__contact a {
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+}
+
+.velona-footer__newsletter {
+    margin-top: 20px;
+}
+
+.velona-footer__newsletter h3 {
+    margin: 0 0 6px;
+}
+
+.velona-footer__newsletter p {
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.64);
+    font-size: 13px;
+}
+
+.velona-footer__subscribe {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 48px;
+    border: 1px solid rgba(242, 195, 106, 0.55);
+    border-radius: 12px;
+}
+
+.velona-footer__subscribe input {
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    outline: 0;
+    padding: 0 14px;
+    color: #fff;
+    background: transparent;
+}
+
+.velona-footer__subscribe input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.velona-footer__subscribe button {
+    height: 38px;
+    margin-right: 5px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 16px;
+    color: #242011;
+    background: #f2c36a;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 180ms ease, transform 180ms ease;
+}
+
+.velona-footer__subscribe button:hover {
+    filter: brightness(1.08);
+    transform: scale(1.04);
+}
+
+.velona-footer__social {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.velona-footer__social a {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d8b56f;
+    border-radius: 50%;
+    color: #f2c36a;
+    text-decoration: none;
+    font-weight: 800;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.velona-footer__social a:hover {
+    color: #0d1632;
+    background: #f2c36a;
+    transform: translateY(-5px) rotate(4deg);
+}
+
+.velona-footer__bottom {
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    border-top: 1px solid rgba(242, 195, 106, 0.38);
+    padding: 0 5%;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+}
+
+.velona-footer__motto {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border-inline: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f2c36a;
+    font: 700 13px "Nunito", sans-serif;
+    letter-spacing: 0.32em;
+}
+
+.velona-footer__legal {
+    text-align: right;
+}
+
+.velona-footer__legal a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.velona-footer__top {
+    position: absolute;
+    right: 28px;
+    bottom: 14px;
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    color: #1a1b22;
+    background: #f2c36a;
+    text-decoration: none;
+    font-size: 24px;
+    animation: footer-top-float 2.4s ease-in-out infinite, footer-gold-glow 2.4s ease-in-out infinite;
+    transition: filter 180ms ease;
+}
+
+.velona-footer__top:hover {
+    filter: brightness(1.08);
+}
+
+@media (max-width: 900px) {
+    .velona-footer__main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .velona-footer__bottom {
+        grid-template-columns: 1fr 1fr;
+        padding-right: 90px;
+    }
+
+    .velona-footer__motto {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .velona-footer__hero {
+        height: 170px;
+    }
+
+    .velona-footer__hero::after {
+        top: 132px;
+        height: 58px;
+    }
+
+    .velona-footer__main {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-inline: 22px;
+    }
+
+    .velona-footer h3 {
+        margin-top: 20px;
+    }
+
+    .velona-footer__bottom {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        align-content: center;
+        padding: 18px 78px 18px 22px;
+    }
+
+    .velona-footer__legal {
+        text-align: left;
+    }
+
+    .velona-footer__top {
+        right: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .velona-footer__main > *,
+    .velona-footer.is-visible .velona-footer__hero::after,
+    .velona-footer__top {
+        animation: none;
+    }
+
+    .velona-footer__main > * {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Shared responsive layout */
+img,
+svg {
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    body {
+        background-size: 100% 560px;
+    }
+
+    header {
+        margin: 12px 18px;
+        gap: 12px;
+    }
+
+    header > img {
+        height: 68px;
+    }
+
+    header > nav {
+        min-width: 0;
+        gap: 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    header > nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav > a {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    main {
+        margin: 55px 40px;
+    }
+
+    main > h1 {
+        font-size: 68px;
+    }
+
+    main > p {
+        font-size: 22px;
+    }
+
+    .rooms {
+        align-items: flex-end;
+    }
+
+    .roomHdns > h1 {
+        margin-inline: 30px;
+    }
+
+    .roomHdns > p {
+        margin-inline: 32px;
+    }
+
+    .view > a {
+        margin-inline: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        background-position: top center;
+        background-size: 100% 470px;
+    }
+
+    header {
+        margin: 8px 10px;
+        flex-wrap: wrap;
+        padding: 7px 10px;
+    }
+
+    header > img {
+        height: 54px;
+    }
+
+    header > nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 16px;
+        overflow: visible;
+        padding: 4px 2px 7px;
+    }
+
+    nav > a {
+        font-size: 17px;
+    }
+
+    .profile {
+        height: 44px;
+        width: 44px;
+        margin-left: auto;
+    }
+
+    .profile > img {
+        height: 38px;
+        margin: 3px;
+    }
+
+    main {
+        margin: 42px 20px;
+    }
+
+    main > h1 {
+        font-size: 48px;
+        line-height: 1;
+    }
+
+    main > p {
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .home-booking-link {
+        margin-top: 24px;
+        padding: 12px 22px;
+    }
+
+    .support-chat-fab {
+        right: 12px;
+        bottom: 12px;
+        width: 52px;
+        height: 52px;
+        min-height: 52px;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .support-chat-fab span {
+        font-size: 0;
+        line-height: 0;
+    }
+
+    .advts {
+        margin-top: 72px;
+    }
+
+    .rooms {
+        gap: 14px;
+        align-items: center;
+        padding-inline: 10px;
+    }
+
+    .roomHdns > h1 {
+        margin-inline: 10px;
+        font-size: 38px;
+    }
+
+    .roomHdns > p {
+        margin-inline: 12px;
+        font-size: 14px;
+    }
+
+    .view > a {
+        margin-inline: 10px;
+        padding: 9px 20px;
+        white-space: nowrap;
+        font-size: 16px;
+    }
+
+    .rooms-page-intro,
+    .services-page-intro {
+        padding-inline: 16px;
+    }
+
+    .rooms-page-intro h1,
+    .services-page-intro h1 {
+        font-size: 42px;
+        line-height: 1.05;
+    }
+
+    .room-card {
+        border-radius: 18px;
+    }
+
+    .room-card__content {
+        padding: 22px 20px 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    main > h1 {
+        font-size: 42px;
+    }
+
+    main > p {
+        font-size: 16px;
+    }
+
+    .advts h2 {
+        font-size: 16px;
+    }
+
+    .advts p {
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .rooms {
+        align-items: flex-end;
+    }
+
+    .roomHdns > h1 {
+        font-size: 34px;
+    }
+
+    .roomHdns > p {
+        max-width: 190px;
+    }
+
+    .view > a {
+        padding-inline: 14px;
+    }
+
+    .velona-footer__subscribe {
+        grid-template-columns: 1fr;
+        padding: 5px;
+    }
+
+    .velona-footer__subscribe button {
+        width: 100%;
+        margin: 0;
+    }
+
+    .velona-footer__social {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.home-about,
+.home-gallery,
+.home-contact {
+    max-width: 1240px;
+    margin: 80px auto;
+    padding-inline: 30px;
+    scroll-margin-top: 24px;
+}
+
+.home-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(30px, 6vw, 78px);
+}
+
+.home-about__image {
+    min-width: 0;
+    height: 420px;
+    overflow: hidden;
+    border: 1px solid rgba(242, 191, 100, 0.3);
+    border-radius: 24px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+}
+
+.home-about__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-section__eyebrow {
+    color: #e6b65f;
+    font: 800 12px "Nunito", sans-serif;
+    letter-spacing: 0.2em;
+}
+
+.home-about__content h2,
+.home-section__heading h2,
+.home-contact__intro h2 {
+    margin-top: 10px;
+    color: #fffaf0;
+    font: clamp(34px, 4vw, 52px)/1.08 "Akaya Kanadaka", cursive;
+}
+
+.home-about__content > p:not(.home-section__eyebrow),
+.home-section__heading > p:not(.home-section__eyebrow),
+.home-contact__intro > p:not(.home-section__eyebrow) {
+    margin-top: 14px;
+    color: rgba(245, 242, 235, 0.75);
+    font: 16px/1.75 "Nunito", sans-serif;
+}
+
+.home-about__highlights {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+    list-style: none;
+    color: rgba(255, 255, 255, 0.88);
+    font: 14px/1.5 "Nunito", sans-serif;
+}
+
+.home-about__highlights span {
+    margin-right: 8px;
+    color: #e6b65f;
+}
+
+.home-section__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 12px 19px;
+    border: 1px solid rgba(242, 191, 100, 0.65);
+    border-radius: 28px;
+    color: #f2bf64;
+    background: rgba(242, 191, 100, 0.08);
+    font: 700 14px "Nunito", sans-serif;
+    text-decoration: none;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.home-section__button:hover {
+    color: #171820;
+    background: #f2bf64;
+    transform: translateY(-2px);
+}
+
+.home-gallery {
+    padding-block: 34px 10px;
+}
+
+.home-section__heading {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.home-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+    gap: 16px;
+}
+
+.home-gallery__item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background: #171820;
+}
+
+.home-gallery__item--large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.home-gallery__item--wide {
+    grid-column: span 2;
+}
+
+.home-gallery__item::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+    content: "";
+}
+
+.home-gallery__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 450ms ease;
+}
+
+.home-gallery__item:hover img {
+    transform: scale(1.045);
+}
+
+.home-gallery__item figcaption {
+    position: absolute;
+    z-index: 1;
+    bottom: 17px;
+    left: 18px;
+    color: #fffaf0;
+    font: 700 18px "Nunito", sans-serif;
+}
+
+.home-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 45px;
+    align-items: center;
+    padding: 38px;
+    border: 1px solid rgba(242, 191, 100, 0.18);
+    border-radius: 24px;
+    background: linear-gradient(140deg, rgba(35, 38, 48, 0.92), rgba(17, 18, 24, 0.96));
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+}
+
+.home-contact__details {
+    display: grid;
+    gap: 20px;
+}
+
+.home-contact__details > div {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+}
+
+.home-contact__icon {
+    grid-row: span 2;
+    color: #e6b65f;
+    font-size: 25px;
+}
+
+.home-contact__label {
+    color: #fffaf0;
+    font: 700 15px "Nunito", sans-serif;
+}
+
+.home-contact__details > div > p:last-child,
+.home-contact__details a {
+    color: rgba(245, 242, 235, 0.72);
+    font: 14px/1.65 "Nunito", sans-serif;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.home-contact__details a:hover {
+    color: #f2bf64;
+}
+
+@media (max-width: 900px) {
+    .home-about,
+    .home-contact {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .home-about__image {
+        height: 360px;
+    }
+
+    .home-gallery__grid {
+        grid-auto-rows: 160px;
+    }
+
+    .home-contact {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 650px) {
+    .home-about,
+    .home-gallery,
+    .home-contact {
+        margin-block: 55px;
+        padding-inline: 20px;
+    }
+
+    .home-about {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .home-about__image {
+        height: 270px;
+    }
+
+    .home-about__content h2,
+    .home-section__heading h2,
+    .home-contact__intro h2 {
+        font-size: 38px;
+    }
+
+    .home-section__heading {
+        margin-bottom: 22px;
+    }
+
+    .home-gallery__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 150px;
+        gap: 10px;
+    }
+
+    .home-gallery__item--large {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .home-gallery__item--wide {
+        grid-column: span 2;
+    }
+
+    .home-gallery__item figcaption {
+        bottom: 12px;
+        left: 13px;
+        font-size: 15px;
+    }
+
+    .home-contact {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-gallery__grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 190px;
+    }
+
+    .home-gallery__item--large,
+    .home-gallery__item--wide {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Signed-in account menu beside the home-page navigation. */
+.profile--account {
+    width: auto;
+    height: auto;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    border: 1px solid rgba(242, 191, 100, 0.38);
+    border-radius: 999px;
+    background: rgba(15, 20, 32, 0.82);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.profile--account [hidden] {
+    display: none;
+}
+
+.profile__sign-in,
+.profile__menu > summary {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font: 700 13px "Nunito", sans-serif;
+    text-decoration: none;
+}
+
+.profile__sign-in {
+    padding: 3px 12px 3px 4px;
+    border-radius: 999px;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.profile__sign-in:hover {
+    color: #f2bf64;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.profile__menu {
+    position: relative;
+}
+
+.profile__menu > summary {
+    padding: 3px 10px 3px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    list-style: none;
+    transition: background 160ms ease;
+}
+
+.profile__menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile__menu > summary:hover,
+.profile__menu[open] > summary {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.profile__menu > summary:focus-visible,
+.profile__sign-in:focus-visible {
+    outline: 2px solid #f2bf64;
+    outline-offset: 3px;
+}
+
+.profile__avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.44);
+    border-radius: 50%;
+    color: #1a1b22;
+    background: linear-gradient(145deg, #ffe2a3, #e4ad4c);
+    font: 800 14px "Nunito", sans-serif;
+}
+
+.profile__avatar img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.profile__avatar--photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile__avatar--large {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    font-size: 18px;
+}
+
+.profile__details,
+.profile__identity-details {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.profile__details strong,
+.profile__details small,
+.profile__identity-details strong,
+.profile__identity-details small {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile__details strong,
+.profile__identity-details strong {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.profile__details small,
+.profile__identity-details small {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.profile__chevron {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 2px;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.72);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.72);
+    transform: rotate(45deg);
+    transition: transform 160ms ease, margin 160ms ease;
+}
+
+.profile__menu[open] .profile__chevron {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.profile__menu-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 30;
+    width: min(350px, calc(100vw - 28px));
+    padding: 20px;
+    border: 1px solid rgba(242, 191, 100, 0.36);
+    border-radius: 20px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at top right, rgba(242, 191, 100, 0.14), transparent 46%),
+        linear-gradient(150deg, #182333, #101722 76%);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transform-origin: top right;
+    animation: profile-panel-reveal 180ms ease-out both;
+}
+
+@keyframes profile-panel-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.profile__panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.profile__eyebrow {
+    margin: 0;
+    color: #f2bf64;
+    font: 800 10px/1.4 "Nunito", sans-serif;
+    letter-spacing: 0.16em;
+}
+
+.profile__signed-in {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 5px 0 0;
+    color: rgba(255, 255, 255, 0.66);
+    font: 600 11px/1.4 "Nunito", sans-serif;
+}
+
+.profile__signed-in span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7ed6a3;
+    box-shadow: 0 0 10px rgba(126, 214, 163, 0.6);
+}
+
+.profile__identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.profile__identity-details strong {
+    max-width: 215px;
+    font-size: 15px;
+}
+
+.profile__identity-details small {
+    max-width: 215px;
+    font-size: 11px;
+}
+
+.profile__menu-actions {
+    display: grid;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.profile__menu-actions button,
+.profile__menu-actions a {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    background: transparent;
+    font: 700 12px "Nunito", sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.profile__menu-actions button:hover,
+.profile__menu-actions a:hover {
+    border-color: rgba(242, 191, 100, 0.18);
+    color: #f2bf64;
+    background: rgba(242, 191, 100, 0.08);
+}
+
+.profile__menu-actions button:focus-visible,
+.profile__menu-actions a:focus-visible,
+.profile__danger-zone button:focus-visible {
+    outline: 2px solid #f2bf64;
+    outline-offset: 2px;
+}
+
+.profile__menu-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.profile__menu-actions svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.profile__danger-zone {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile__danger-zone button {
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 10px;
+    color: #ffb6a8;
+    background: transparent;
+    font: 700 11px "Nunito", sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: background 160ms ease;
+}
+
+.profile__danger-zone button:hover {
+    background: rgba(255, 94, 72, 0.1);
+}
+
+.profile__message {
+    max-width: 100%;
+    margin: 12px 0 0;
+    padding: 9px 11px;
+    border: 1px solid rgba(242, 191, 100, 0.28);
+    border-radius: 10px;
+    color: #ffe0a0;
+    background: rgba(8, 13, 20, 0.56);
+    font: 12px/1.45 "Nunito", sans-serif;
+}
+
+.profile__message:empty {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .profile.profile--account {
+        width: auto;
+        height: auto;
+        margin-left: auto;
+        padding: 3px;
+    }
+
+    .profile__menu > summary {
+        gap: 7px;
+        padding-right: 8px;
+    }
+
+    .profile__details strong {
+        max-width: 96px;
+        font-size: 11px;
+    }
+
+    .profile--account .profile__details small {
+        display: none;
+    }
+
+    .profile__avatar {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .profile__avatar--large {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+    }
+
+    .profile__menu-panel {
+        right: -3px;
+        padding: 17px;
+    }
+
+    .profile__identity-details strong,
+    .profile__identity-details small {
+        max-width: calc(100vw - 140px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile__menu-panel {
+        animation: none;
+    }
+
+    .profile__menu > summary,
+    .profile__sign-in,
+    .profile__chevron,
+    .profile__menu-actions button,
+    .profile__menu-actions a,
+    .profile__danger-zone button {
+        transition: none;
+    }
+}
+
+.mobile-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(15, 17, 20, 0.66);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-toggle span {
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.support-unread-badge {
+    display: inline-flex;
+    min-width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 99px;
+    color: #fff;
+    background: #e34747;
+    font: 800 10px/1 "Nunito", sans-serif;
+    vertical-align: middle;
+}
+
+.support-chat-fab .support-unread-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    margin: 0;
+    font-size: 10px;
+    line-height: 18px;
+}
+
+[data-support-unread][hidden] {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    header:has(> .mobile-menu-toggle) {
+        position: relative;
+        z-index: 20;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    header:has(> .mobile-menu-toggle) > .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    header:has(> .mobile-menu-toggle) > nav[data-mobile-navigation] {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        z-index: 30;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        background: rgba(17, 19, 23, 0.97);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(18px);
+    }
+
+    header:has(> .mobile-menu-toggle) > nav[data-mobile-navigation].is-open {
+        display: flex;
+    }
+
+    header:has(> .mobile-menu-toggle) > nav[data-mobile-navigation] > a {
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 20px;
+    }
+
+    header:has(> .mobile-menu-toggle) > nav[data-mobile-navigation] > a:hover {
+        background: rgba(242, 191, 100, 0.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu-toggle span {
+        transition: none;
+    }
+}

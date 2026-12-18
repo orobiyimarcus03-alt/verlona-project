@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111214">
+    <title>Chat with Velona Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="messages.css">
+</head>
+
+<body>
+    <header class="chat-header">
+        <a href="index.html" class="chat-brand">VELONA <span>HOTEL</span></a>
+        <button class="mobile-menu-toggle" id="chatMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="chatNavigation" data-mobile-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="chatNavigation" aria-label="Main navigation" data-mobile-navigation>
+            <a href="index.html">Hotel website</a>
+            <a href="rooms.html">Browse rooms</a>
+            <a href="messages.html" aria-current="page">Messages <span class="support-unread-badge" data-support-unread hidden>0</span></a>
+            <a href="admin.html" id="adminDashboardLink" hidden>Admin dashboard</a>
+        </nav>
+    </header>
+
+    <main class="chat-layout">
+        <aside class="chat-inbox" id="adminInbox" hidden>
+            <h1>Customer messages</h1>
+            <p>Choose a conversation to reply.</p>
+            <ul id="conversationList" class="chat-conversation-list"></ul>
+            <p id="conversationListEmpty" class="chat-empty">No customer conversations yet.</p>
+        </aside>
+
+        <section class="chat-panel" aria-label="Hotel support chat">
+            <header class="chat-panel__header">
+                <div>
+                    <p class="chat-eyebrow" id="chatEyebrow">CUSTOMER SUPPORT</p>
+                    <h1 id="chatTitle">Chat with Velona Hotel</h1>
+                </div>
+                <div class="chat-panel__actions">
+                    <button class="chat-lock-toggle" id="chatLockToggle" type="button" hidden>Lock conversation</button>
+                    <a class="chat-link" href="rooms.html">Browse rooms</a>
+                </div>
+            </header>
+            <section class="chat-name-gate" id="chatNameGate" hidden>
+                <h2>Before you chat</h2>
+                <p>Enter your name so the hotel administrator knows who is contacting them.</p>
+                <form id="chatNameForm">
+                    <label for="chatCustomerName">Your name</label>
+                    <input id="chatCustomerName" name="customerName" type="text" maxlength="100" autocomplete="name" required>
+                    <button id="chatStartButton" type="submit">Continue to chat</button>
+                    <p class="chat-status" id="chatNameStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+            <div class="chat-experience" id="chatExperience" hidden>
+                <p class="chat-status" id="chatStatus" role="status" aria-live="polite">Loading your conversation…</p>
+                <p class="chat-lock-notice" id="chatLockNotice" role="status" hidden></p>
+                <div class="chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions"></div>
+                <p class="chat-empty" id="chatEmpty">Send a message to start your conversation with the hotel.</p>
+                <form class="chat-composer" id="chatForm">
+                    <label class="sr-only" for="chatInput">Your message</label>
+                    <textarea id="chatInput" name="message" rows="2" maxlength="4000" placeholder="Write a message…" required></textarea>
+                    <button id="chatSend" type="submit" disabled>Send</button>
+                </form>
+                <p class="chat-footnote">Messages are visible only to you and the Velona Hotel administrator. Threats or encouragement of physical violence cannot be sent.</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="site-shell.js"></script>
+    <script type="module" src="messages.js"></script>
+</body>
+
+</html>

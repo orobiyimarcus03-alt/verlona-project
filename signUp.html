@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Velona Hotel</title>
+    <link rel="stylesheet" href="sighUp.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Nunito:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+        <h2>Your Perfect Stay <span>Await</span></h2>
+        <p>Relax, Explore &amp; Experience Luxury Like Never Before</p>
+    </header>
+
+    <main>
+        <section class="signUp-card" aria-label="Account access">
+            <form class="auth-panel login-panel" action="#" method="post" aria-hidden="true">
+                <p class="sign-in-link">New to Velona? <button class="auth-toggle" type="button" data-panel="signup">Create an account</button></p>
+
+                <div class="create">
+                    <h1>Welcome Back</h1>
+                    <p class="subtitle">Sign in to continue your Velona experience.</p>
+                    <p class="auth-demo-note">Sign in securely to access your account on any device.</p>
+                    <span class="gold-line" aria-hidden="true"></span>
+
+                    <div class="inputs">
+                        <label class="input-shell">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.7.5 7.3 5.4L19.3 6 12 12.8 4.7 6Zm-.7 11.5 5.2-5.1-5.2-3.7v8.8Zm15 0v-8.8l-5.2 3.7 5.2 5.1Z"/></svg>
+                            <input type="email" name="loginEmail" placeholder="Email Address" autocomplete="email" required>
+                        </label>
+
+                        <label class="input-shell">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9V6Zm4 9.7V18h-2v-2.3a2 2 0 1 1 2 0Z"/></svg>
+                            <input type="password" name="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                            <button class="eye-button" type="button" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C5.7 5 2 12 2 12s3.7 7 10 7 10-7 10-7-3.7-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+                            </button>
+                        </label>
+                    </div>
+
+                    <button class="signup-button" type="submit">
+                        <span>Sign In</span>
+                        <b aria-hidden="true">›</b>
+                    </button>
+
+                    <p class="auth-status" role="status" aria-live="polite"></p>
+
+                    <p class="tagline">Better Stays. A Greater You.</p>
+                </div>
+            </form>
+
+            <form class="auth-panel signup-panel is-active" action="#" method="post" aria-hidden="false">
+            <p class="sign-in-link">Already have an account? <button class="auth-toggle" type="button" data-panel="login">Sign In</button></p>
+
+            <div class="create">
+                <h1>Create Your Account</h1>
+                <p class="subtitle">Join Velona Hotels and enjoy exclusive benefits.</p>
+                <p class="auth-demo-note">Create a secure account to book rooms and contact the hotel.</p>
+                <span class="gold-line" aria-hidden="true"></span>
+
+                <div class="inputs">
+                    <label class="input-shell">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-7 8.5c.7-4 3.1-6 7-6s6.3 2 7 6H5Z"/></svg>
+                        <input type="text" name="fullName" placeholder="Full Name" autocomplete="name" required>
+                    </label>
+
+                    <label class="input-shell">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.7.5 7.3 5.4L19.3 6 12 12.8 4.7 6Zm-.7 11.5 5.2-5.1-5.2-3.7v8.8Zm15 0v-8.8l-5.2 3.7 5.2 5.1Z"/></svg>
+                        <input type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+                    </label>
+
+                    <label class="input-shell">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2h10.8A2.6 2.6 0 0 1 20 4.6v14.8a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 19.4V4.6A2.6 2.6 0 0 1 6.6 2Zm0 2a.6.6 0 0 0-.6.6v14.8a.6.6 0 0 0 .6.6h10.8a.6.6 0 0 0 .6-.6V4.6a.6.6 0 0 0-.6-.6H6.6ZM12 17a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 12 17Z"/></svg>
+                        <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required>
+                    </label>
+
+                    <label class="input-shell">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9V6Zm4 9.7V18h-2v-2.3a2 2 0 1 1 2 0Z"/></svg>
+                        <input type="password" name="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" required>
+                        <button class="eye-button" type="button" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C5.7 5 2 12 2 12s3.7 7 10 7 10-7 10-7-3.7-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+                        </button>
+                    </label>
+
+                    <label class="input-shell">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9V6Zm4 9.7V18h-2v-2.3a2 2 0 1 1 2 0Z"/></svg>
+                        <input type="password" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+                        <button class="eye-button" type="button" aria-label="Show confirm password">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C5.7 5 2 12 2 12s3.7 7 10 7 10-7 10-7-3.7-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+                        </button>
+                    </label>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="legal.html#terms">Terms &amp; Conditions</a><br>and <a href="legal.html#privacy">Privacy Policy</a>.</span>
+                </label>
+
+                <button class="signup-button" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-4 5c-3.9 0-7 1.8-7 4h14c0-2.2-3.1-4-7-4Zm10-7h-3V7h-2v3h-3v2h3v3h2v-3h3v-2Z"/></svg>
+                    <span>Sign Up</span>
+                    <b aria-hidden="true">›</b>
+                </button>
+                <p class="auth-status" role="status" aria-live="polite"></p>
+
+                <p class="tagline">Better Stays. A Greater You.</p>
+            </div>
+            </form>
+        </section>
+    </main>
+    <script type="module">
+        import {
+            isAdminEmail,
+            getAuthErrorMessage,
+            login,
+            register
+        } from "./auth.js";
+
+        const requestedNext = new URLSearchParams(window.location.search).get("next");
+        let nextPage = "index.html";
+        if (requestedNext) {
+            const requestedUrl = new URL(requestedNext, window.location.origin);
+            if (
+                requestedUrl.origin === window.location.origin
+                && ["booking.html", "messages.html"].includes(requestedUrl.pathname.split("/").pop())
+            ) {
+                nextPage = `${requestedUrl.pathname.split("/").pop()}${requestedUrl.search}`;
+            }
+        }
+
+        document.querySelectorAll(".eye-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = button.previousElementSibling;
+                const showPassword = input.type === "password";
+                input.type = showPassword ? "text" : "password";
+                button.setAttribute(
+                    "aria-label",
+                    showPassword ? "Hide password" : "Show password"
+                );
+            });
+        });
+
+        const panels = document.querySelectorAll(".auth-panel");
+        document.querySelectorAll(".auth-toggle").forEach((button) => {
+            button.addEventListener("click", () => {
+                const card = document.querySelector(".signUp-card");
+                if (card.classList.contains("is-switching")) {
+                    return;
+                }
+
+                const panelToShow = button.dataset.panel;
+                const currentPanel = document.querySelector(".auth-panel.is-active");
+                const nextPanel = document.querySelector(`.${panelToShow}-panel`);
+                card.classList.add("is-switching");
+                currentPanel.classList.add("is-leaving");
+                currentPanel.setAttribute("aria-hidden", "true");
+                currentPanel.querySelectorAll("input").forEach((input) => {
+                    input.disabled = true;
+                });
+                document.querySelectorAll(".auth-toggle").forEach((toggle) => {
+                    toggle.disabled = true;
+                });
+
+                // Let the outgoing panel fade out before revealing the next one.
+                window.setTimeout(() => {
+                    currentPanel.classList.remove("is-active", "is-leaving");
+                    nextPanel.classList.add("is-active");
+                    nextPanel.setAttribute("aria-hidden", "false");
+                    nextPanel.querySelectorAll("input").forEach((input) => {
+                        input.disabled = false;
+                    });
+                    document.querySelectorAll(".auth-toggle").forEach((toggle) => {
+                        toggle.disabled = false;
+                    });
+                    card.classList.remove("is-switching");
+                    document.title = `${panelToShow === "login" ? "Sign In" : "Sign Up"} | Velona Hotel`;
+                    nextPanel.querySelector("input")?.focus();
+                }, 160);
+            });
+        });
+
+        document.querySelectorAll(".login-panel input").forEach((input) => {
+            input.disabled = true;
+        });
+
+        document.querySelectorAll(".auth-panel").forEach((form) => {
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const status = form.querySelector(".auth-status");
+                const submitButton = form.querySelector('button[type="submit"]');
+                const formData = new FormData(form);
+                status.textContent = "";
+                submitButton.disabled = true;
+
+                try {
+                    if (form.classList.contains("signup-panel")) {
+                        if (isAdminEmail(formData.get("email"))) {
+                            window.location.assign("admin.html");
+                            return;
+                        }
+                        const password = formData.get("password");
+                        if (password !== formData.get("confirmPassword")) {
+                            throw new Error("Your passwords do not match.");
+                        }
+                        const result = await register({
+                            fullName: formData.get("fullName"),
+                            email: formData.get("email"),
+                            phone: formData.get("phone"),
+                            password
+                        });
+                        if (result.needsEmailConfirmation) {
+                            status.textContent = "Account created. Check your email to confirm it, then sign in.";
+                            submitButton.disabled = false;
+                            return;
+                        }
+                    } else {
+                        if (isAdminEmail(formData.get("loginEmail"))) {
+                            window.location.assign("admin.html");
+                            return;
+                        }
+                        await login(
+                            formData.get("loginEmail"),
+                            formData.get("loginPassword")
+                        );
+                    }
+
+                    status.textContent = "Signed in. Opening the home page…";
+                    window.location.assign(nextPage);
+                } catch (error) {
+                    status.textContent = getAuthErrorMessage(error);
+                    submitButton.disabled = false;
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" class="admin-auth-checking">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0d">
+    <title>Admin Dashboard | Velona Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <main class="admin-login" id="adminLogin">
+        <a class="admin-login__brand" href="index.html" aria-label="Velona Hotel home">
+            <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+        </a>
+        <section class="admin-login__card" aria-labelledby="adminLoginTitle">
+            <p class="admin-eyebrow">VELONA HOTEL / SECURE AREA</p>
+            <h1 id="adminLoginTitle">Administrator sign in</h1>
+            <p class="admin-login__intro">Sign in with the verified administrator account to manage the hotel.</p>
+            <form id="adminLoginForm">
+                <label for="adminEmail">Admin email</label>
+                <input id="adminEmail" name="email" type="email" autocomplete="username" required>
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+                <button class="admin-primary-button" id="adminLoginButton" type="submit" disabled>
+                    <span>Sign in securely</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+            <p class="admin-auth-status" id="adminAuthStatus" role="status" aria-live="polite">
+                Checking secure admin setup...
+            </p>
+            <p class="admin-login__security">Only the verified <strong>orobiyimarcus03@gmail.com</strong> account is authorized.</p>
+            <a class="admin-login__home" href="index.html">&larr; Return to hotel website</a>
+        </section>
+    </main>
+
+    <div class="admin-shell" id="adminDashboard" hidden>
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a class="admin-brand" href="?page=dashboard" aria-label="Velona Hotel dashboard">
+                <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+            </a>
+            <nav class="admin-navigation" aria-label="Admin navigation">
+                <a data-admin-nav="dashboard" class="is-active" href="?page=dashboard" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a data-admin-nav="bookings" href="?page=bookings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>
+                    <span>Bookings</span>
+                </a>
+                <a data-admin-nav="rooms" href="?page=rooms">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m0 7h18v3M5 16v-5h6a4 4 0 0 1 4 4v1m0-4h3a3 3 0 0 1 3 3" /><circle cx="7.5" cy="8" r="2" /></svg>
+                    <span>Rooms</span>
+                </a>
+                <a data-admin-nav="customers" href="?page=customers">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1zm13-9a3 3 0 1 0-1-5.8m2 8a5 5 0 0 1 4 5v1h-3" /></svg>
+                    <span>Customers</span>
+                </a>
+                <a data-admin-nav="payments" href="?page=payments">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" /><circle cx="12" cy="12" r="5" /></svg>
+                    <span>Payments</span>
+                </a>
+                <a data-admin-nav="analytics" href="?page=analytics">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m4 17 5-5 3 3 3-4 5 6" /></svg>
+                    <span>Analytics</span>
+                </a>
+                <a data-admin-nav="notifications" href="?page=notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" /></svg>
+                    <span>Notifications</span>
+                </a>
+                <a data-admin-nav="activity" href="?page=activity">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4" /></svg>
+                    <span>Activity Logs</span>
+                </a>
+                <a data-admin-nav="settings" href="?page=settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z" /></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar__bottom">
+                <img src="asset/Velona Hotel Grand Reception Lobby.png" alt="" loading="lazy">
+                <p>Luxury. Comfort.<br>Unforgettable Stay.</p>
+                <a href="messages.html" id="adminMessagesLink">
+                    Open guest messages
+                    <span class="admin-message-badge" id="adminUnreadBadge" aria-label="Unread guest messages" hidden>0</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="index.html">Visit hotel website <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <button class="admin-menu-toggle" id="adminMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="adminSidebar">
+                    <span></span><span></span><span></span>
+                </button>
+                <form class="admin-search" id="bookingSearchForm" role="search">
+                    <label class="sr-only" for="bookingSearch">Search bookings</label>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+                    <input id="bookingSearch" type="search" placeholder="Search bookings..." autocomplete="off">
+                </form>
+                <div class="admin-topbar__actions">
+                    <button class="admin-notifications" id="notificationToggle" type="button" aria-label="Open notifications">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" /></svg>
+                    </button>
+                    <div class="admin-user">
+                        <span class="admin-user__avatar" aria-hidden="true">VA</span>
+                        <span class="admin-user__details"><strong>Admin</strong><small>Super Admin</small></span>
+                        <button class="admin-user__logout" id="adminLogoutButton" type="button">Sign out</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="admin-breadcrumbs" aria-label="Breadcrumb">
+                <a href="?page=dashboard">Dashboard</a>
+                <span aria-hidden="true">/</span>
+                <span id="adminBreadcrumbCurrent">Dashboard</span>
+            </div>
+            <div class="admin-content">
+                <section class="admin-page admin-dashboard-page" id="dashboard" data-admin-page="dashboard" aria-labelledby="dashboardTitle">
+                <section class="admin-hero">
+                    <div class="admin-hero__copy">
+                        <svg class="admin-hero__crown" viewBox="0 0 32 24" aria-hidden="true"><path d="m2 6 7 5 7-9 7 9 7-5-3 15H5L2 6Z" /><path d="M5 24h22" /></svg>
+                        <p class="admin-eyebrow">VELONA HOTEL / OVERVIEW</p>
+                        <h1 id="dashboardTitle">Welcome back,<br><span id="adminGreetingName">Orobiyi</span>!</h1>
+                        <p>Manage your hotel with ease and keep everything running smoothly.</p>
+                        <a class="admin-hero__button" href="index.html">View Website <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </section>
+
+                <div class="admin-preview-notice">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
+                    Room, booking, and guest activity updates from the shared hotel database.
+                </div>
+
+                <section class="admin-stats" aria-label="Hotel summary">
+                    <article class="admin-stat">
+                        <span class="admin-stat__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4v5m14-5v5M5 12h22M7 7h18a2 2 0 0 1 2 2v17H5V9a2 2 0 0 1 2-2Zm3 10h4v4h-4Zm8 0h4v4h-4Z" /></svg></span>
+                        <div><p>Total Bookings</p><strong id="statTotalBookings">0</strong></div>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-5 12-11 15C10 27 5 22 5 15V7Zm0 7v12m4-8a4 4 0 1 0-4 4h1a3 3 0 1 1-3 3" /></svg></span>
+                        <div><p>Collected Revenue</p><strong id="statTotalRevenue">₦0</strong></div>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V12h5V7h14v5h5v13h-4v-5H8v5Zm5-13h14V9H9Zm-1 5h16v-2H8Z" /></svg></span>
+                        <div><p>Available Rooms</p><strong id="statAvailableRooms">0</strong></div>
+                    </article>
+                    <article class="admin-stat">
+                        <span class="admin-stat__icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V12h5V7h14v5h5v13h-4v-5H8v5Zm5-13h14V9H9Z" /></svg></span>
+                        <div><p>Occupied Rooms</p><strong id="statOccupiedRooms">0</strong></div>
+                    </article>
+                </section>
+
+                <div class="admin-panels">
+                    <section class="admin-panel admin-chart-panel" aria-labelledby="dashboardRevenueTitle">
+                        <div class="admin-panel__heading">
+                            <h2 id="dashboardRevenueTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9h4v10Zm6 0V4h4v15Zm6 0v-7h4v7Z" /></svg>Revenue overview</h2>
+                            <a href="?page=analytics">View analytics</a>
+                        </div>
+                        <div class="admin-chart admin-chart--compact" id="dashboardRevenueChart" role="img" aria-label="Recent collected revenue"></div>
+                        <p class="admin-chart-summary" id="dashboardRevenueSummary" role="status">Loading revenue overview…</p>
+                    </section>
+
+                    <section class="admin-panel admin-bookings-panel" id="recent-bookings" aria-labelledby="recentBookingsTitle">
+                        <div class="admin-panel__heading">
+                            <h2 id="recentBookingsTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2Z" /><path d="M8 13h3v3H8Z" /></svg>Recent Bookings</h2>
+                            <a href="?page=bookings">View all</a>
+                        </div>
+                        <div class="admin-recent-bookings" id="adminRecentBookings">
+                            <p class="admin-booking-empty">No bookings yet.</p>
+                        </div>
+                    </section>
+
+                    <section class="admin-panel" aria-labelledby="roomAvailabilityTitle">
+                        <div class="admin-panel__heading">
+                            <h2 id="roomAvailabilityTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9m0 7h18v3M5 16v-5h6a4 4 0 0 1 4 4v1m0-4h3a3 3 0 0 1 3 3" /></svg>Room availability</h2>
+                            <a href="?page=rooms">Manage rooms</a>
+                        </div>
+                        <div class="admin-room-availability" id="adminRoomAvailability">
+                            <p class="admin-booking-empty">Loading room availability…</p>
+                        </div>
+                    </section>
+
+                    <section class="admin-panel" aria-labelledby="recentActivityTitle">
+                        <div class="admin-panel__heading">
+                            <h2 id="recentActivityTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4" /></svg>Recent activities</h2>
+                            <a href="?page=activity">View logs</a>
+                        </div>
+                        <div class="admin-recent-activities" id="adminRecentActivities">
+                            <p class="admin-booking-empty">No activity recorded yet.</p>
+                        </div>
+                    </section>
+                </div>
+                </section>
+
+                <section class="admin-management admin-page" id="all-bookings" data-admin-page="bookings" aria-labelledby="allBookingsTitle">
+                    <div class="admin-management__heading admin-management__heading--actions">
+                        <div>
+                            <p class="admin-eyebrow">RESERVATIONS</p>
+                            <h2 id="allBookingsTitle">Booking management</h2>
+                            <p>Search, filter, edit, cancel, and export guest reservations.</p>
+                        </div>
+                        <button class="admin-inline-button" id="exportBookings" type="button">Export CSV</button>
+                    </div>
+                    <div class="admin-booking-filters">
+                        <label for="bookingSearchFilter">Search bookings
+                            <input id="bookingSearchFilter" type="search" placeholder="Guest, email, room, booking ID">
+                        </label>
+                        <label for="bookingStatusFilter">Booking status
+                            <select id="bookingStatusFilter">
+                                <option value="">All statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="checked_in">Checked in</option>
+                                <option value="checked_out">Checked out</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </label>
+                        <label for="paymentStatusFilter">Payment status
+                            <select id="paymentStatusFilter">
+                                <option value="">All payments</option>
+                                <option value="pending">Pending</option>
+                                <option value="paid">Paid</option>
+                                <option value="failed">Failed</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </label>
+                        <label for="bookingDateFilter">Check-in date
+                            <input id="bookingDateFilter" type="date">
+                        </label>
+                        <label for="bookingSort">Sort by
+                            <select id="bookingSort">
+                                <option value="created_desc">Newest first</option>
+                                <option value="checkin_asc">Check-in: earliest</option>
+                                <option value="checkin_desc">Check-in: latest</option>
+                                <option value="guest_asc">Guest: A–Z</option>
+                                <option value="price_desc">Price: highest</option>
+                                <option value="price_asc">Price: lowest</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="admin-panel admin-table-wrap">
+                        <table class="admin-table admin-booking-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th><th>Guest</th><th>Email / Phone</th><th>Room</th>
+                                    <th>Check-in</th><th>Check-out</th><th>Nights</th><th>Price / night</th>
+                                    <th>Total</th><th>Payment method</th><th>Payment</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBookingRows"></tbody>
+                        </table>
+                        <p class="admin-booking-empty" id="bookingEmptyState">No bookings yet.</p>
+                    </div>
+                    <div class="admin-pagination">
+                        <span id="bookingPageStatus">Page 1 of 1</span>
+                        <div>
+                            <button class="admin-secondary-button" id="bookingPreviousPage" type="button" disabled>Previous</button>
+                            <button class="admin-secondary-button" id="bookingNextPage" type="button" disabled>Next</button>
+                        </div>
+                    </div>
+                </section>
+
+                <dialog class="admin-dialog" id="bookingDialog" aria-labelledby="bookingDialogTitle">
+                    <form id="bookingEditForm" class="admin-form">
+                        <h2 id="bookingDialogTitle">Booking details</h2>
+                        <input id="editBookingId" type="hidden">
+                        <label for="editGuestName">Guest full name</label>
+                        <input id="editGuestName" required>
+                        <label for="editGuestEmail">Guest email</label>
+                        <input id="editGuestEmail" type="email" required>
+                        <label for="editGuestPhone">Guest phone</label>
+                        <input id="editGuestPhone" type="tel">
+                        <label for="editRoomId">Assigned room</label>
+                        <select id="editRoomId" required></select>
+                        <div class="admin-form__row">
+                            <div><label for="editCheckIn">Check-in</label><input id="editCheckIn" type="date" required></div>
+                            <div><label for="editCheckOut">Check-out</label><input id="editCheckOut" type="date" required></div>
+                        </div>
+                        <div class="admin-form__row">
+                            <div><label for="editGuestCount">Guests</label><input id="editGuestCount" type="number" min="1" max="20" required></div>
+                            <div>
+                                <label for="editBookingStatus">Booking status</label>
+                                <select id="editBookingStatus">
+                                    <option value="pending">Pending</option><option value="confirmed">Confirmed</option>
+                                    <option value="checked_in">Checked in</option><option value="checked_out">Checked out</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="admin-form__row">
+                            <div>
+                                <label for="editPaymentMethod">Payment method</label>
+                                <select id="editPaymentMethod">
+                                    <option>Pay at hotel</option><option>Bank transfer</option><option>Card at hotel</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="editPaymentStatus">Payment status</label>
+                                <select id="editPaymentStatus">
+                                    <option value="pending">Pending</option><option value="paid">Paid</option>
+                                    <option value="failed">Failed</option><option value="refunded">Refunded</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="admin-form__hint">Changing dates or room recalculates the total using the current room rate. Payment status is recorded manually; no payment is charged here.</p>
+                        <p class="admin-form-status" id="bookingEditStatus" role="status" aria-live="polite"></p>
+                        <div class="admin-form__actions">
+                            <button class="admin-primary-button" id="saveBookingEdit" type="submit">Save changes</button>
+                            <button class="admin-secondary-button" id="closeBookingDialog" type="button">Close</button>
+                        </div>
+                    </form>
+                </dialog>
+
+                <section class="admin-management admin-page" id="rooms-management" data-admin-page="rooms" aria-labelledby="roomsManagementTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">INVENTORY</p>
+                            <h2 id="roomsManagementTitle">Room management</h2>
+                            <p>Edit room details, photos, and prices, then add the physical room numbers guests can reserve.</p>
+                        </div>
+                    </div>
+                    <div class="admin-management__forms">
+                        <form class="admin-panel admin-form" id="roomTypeForm">
+                            <h3 id="roomTypeFormTitle">Add room type</h3>
+                            <input id="roomTypeId" name="roomTypeId" type="hidden">
+                            <label for="roomTypeName">Room name</label>
+                            <input id="roomTypeName" name="name" maxlength="100" required>
+                            <label for="roomTypeCategory">Room category</label>
+                            <input id="roomTypeCategory" name="category" maxlength="60" placeholder="Suite, Villa, Deluxe…" required>
+                            <label for="roomTypeDescription">Description</label>
+                            <textarea id="roomTypeDescription" name="description" rows="3" maxlength="800" required></textarea>
+                            <div class="admin-form__row">
+                                <div>
+                                    <label for="roomTypePrice">Price per night (₦)</label>
+                                    <input id="roomTypePrice" name="price" type="number" min="0" step="100" required>
+                                </div>
+                                <div>
+                                    <label for="roomTypeCapacity">Guest capacity</label>
+                                    <input id="roomTypeCapacity" name="capacity" type="number" min="1" max="20" value="2" required>
+                                </div>
+                            </div>
+                            <label for="roomTypePhotos">Room photos (up to 4, max 8 MB each)</label>
+                            <input id="roomTypePhotos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                            <label class="admin-checkbox" for="roomTypeActive">
+                                <input id="roomTypeActive" name="active" type="checkbox" checked>
+                                Available to customers
+                            </label>
+                            <div class="admin-form__actions">
+                                <button class="admin-primary-button" type="submit">Save room type</button>
+                                <button class="admin-secondary-button" id="cancelRoomEdit" type="button" hidden>Cancel edit</button>
+                            </div>
+                            <p class="admin-form-status" id="roomTypeStatus" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <form class="admin-panel admin-form" id="roomUnitForm">
+                            <h3>Add a physical room</h3>
+                            <label for="unitRoomType">Room type</label>
+                            <select id="unitRoomType" name="roomType" required>
+                                <option value="">Choose a room type</option>
+                            </select>
+                            <label for="unitRoomNumber">Room number</label>
+                            <input id="unitRoomNumber" name="roomNumber" maxlength="30" placeholder="e.g. 101" required>
+                            <p class="admin-form__hint">Add each physical room separately. Bookings automatically assign an available room number. Use “Mark unavailable” in the room list to take a room out of service for maintenance or other issues; existing bookings are retained.</p>
+                            <button class="admin-primary-button" type="submit">Add physical room</button>
+                            <p class="admin-form-status" id="roomUnitStatus" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                    <div class="admin-room-list" id="adminRoomTypes"></div>
+                </section>
+
+                <section class="admin-management admin-page" id="guest-management" data-admin-page="customers" aria-labelledby="guestManagementTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">CUSTOMERS</p>
+                            <h2 id="guestManagementTitle">Customer management</h2>
+                            <p>Restricting a guest prevents new bookings and chat. Sign out ends the guest's active website sessions without deleting their account.</p>
+                        </div>
+                    </div>
+                    <div class="admin-panel admin-table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Bookings</th><th>Latest check-in</th><th>Access</th></tr></thead>
+                            <tbody id="adminGuestRows"></tbody>
+                        </table>
+                        <p class="admin-booking-empty" id="guestEmptyState">No customer accounts yet.</p>
+                    </div>
+                    <p class="admin-form-status" id="guestManagementStatus" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="admin-management admin-page" id="payments-management" data-admin-page="payments" aria-labelledby="paymentsTitle">
+                    <div class="admin-management__heading admin-management__heading--actions">
+                        <div>
+                            <p class="admin-eyebrow">PAYMENTS</p>
+                            <h2 id="paymentsTitle">Payment records</h2>
+                            <p>Review recorded payment methods, amounts, and manually updated statuses.</p>
+                        </div>
+                    </div>
+                    <div class="admin-booking-filters">
+                        <label for="paymentSearch">Search payments
+                            <input id="paymentSearch" type="search" placeholder="Guest, email, booking ID">
+                        </label>
+                        <label for="paymentPageStatusFilter">Payment status
+                            <select id="paymentPageStatusFilter">
+                                <option value="">All statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="paid">Paid</option>
+                                <option value="failed">Failed</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="admin-panel admin-table-wrap">
+                        <table class="admin-table admin-payment-table">
+                            <thead><tr><th>Booking ID</th><th>Guest</th><th>Amount</th><th>Method</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead>
+                            <tbody id="adminPaymentRows"></tbody>
+                        </table>
+                        <p class="admin-booking-empty" id="paymentEmptyState">No payment records yet.</p>
+                    </div>
+                    <p class="admin-form__hint">Payments are recorded manually. This site does not charge cards or initiate bank transfers.</p>
+                </section>
+
+                <section class="admin-management admin-page" id="analytics-management" data-admin-page="analytics" aria-labelledby="analyticsTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">PERFORMANCE</p>
+                            <h2 id="analyticsTitle">Hotel analytics</h2>
+                            <p>Booking volume and collected revenue from actual reservation records.</p>
+                        </div>
+                    </div>
+                    <div class="admin-panel admin-chart-panel">
+                        <div class="admin-panel__heading">
+                            <h3>Booking and revenue trends</h3>
+                            <label class="sr-only" for="analyticsPeriod">Analytics period</label>
+                            <select class="admin-select" id="analyticsPeriod">
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                        <div class="admin-chart admin-chart--detailed" id="adminAnalytics" role="img" aria-label="Booking and collected revenue analytics"></div>
+                        <p class="admin-chart-summary" id="adminAnalyticsSummary" role="status">Loading booking analytics…</p>
+                    </div>
+                </section>
+
+                <section class="admin-management admin-page" id="notifications-management" data-admin-page="notifications" aria-labelledby="notificationsTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">INBOX</p>
+                            <h2 id="notificationsTitle">Notifications</h2>
+                            <p>Recent booking, payment, and system alerts for the administrator.</p>
+                        </div>
+                    </div>
+                    <div class="admin-panel admin-activity-list" id="adminNotificationsList">
+                        <p class="admin-booking-empty">No notifications yet.</p>
+                    </div>
+                </section>
+
+                <section class="admin-management admin-page" id="activity-management" data-admin-page="activity" aria-labelledby="activityManagementTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">AUDIT HISTORY</p>
+                            <h2 id="activityManagementTitle">Recent activities</h2>
+                            <p>Administrator and customer booking actions are recorded with their responsible account.</p>
+                        </div>
+                    </div>
+                    <div class="admin-panel admin-activity-list" id="adminActivityList">
+                        <p class="admin-booking-empty" id="activityEmptyState">No activity recorded yet.</p>
+                    </div>
+                </section>
+
+                <section class="admin-management admin-page" id="settings-panel" data-admin-page="settings" aria-labelledby="settingsPanelTitle">
+                    <div class="admin-management__heading">
+                        <div>
+                            <p class="admin-eyebrow">PREFERENCES</p>
+                            <h2 id="settingsPanelTitle">Settings</h2>
+                            <p>Preferences sync to your administrator account and this dashboard.</p>
+                        </div>
+                    </div>
+                    <div class="admin-settings-grid">
+                        <form class="admin-panel admin-form" id="preferencesForm">
+                            <h3>Appearance &amp; accessibility</h3>
+                            <label for="themePreference">Theme</label>
+                            <select id="themePreference"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System default</option></select>
+                            <p id="themePreview" class="admin-theme-preview">Theme preview · Velona Hotel</p>
+                            <label for="fontScale">Font size</label>
+                            <select id="fontScale"><option value="90">Small</option><option value="100">Default</option><option value="110">Large</option><option value="120">Extra large</option></select>
+                            <label class="admin-checkbox"><input id="highContrast" type="checkbox"> High contrast</label>
+                            <label class="admin-checkbox"><input id="reducedMotion" type="checkbox"> Reduce motion</label>
+                            <h3>Notifications</h3>
+                            <label class="admin-checkbox"><input id="notifyBookings" type="checkbox"> New bookings</label>
+                            <label class="admin-checkbox"><input id="notifyCancellations" type="checkbox"> Booking cancellations</label>
+                            <label class="admin-checkbox"><input id="notifyPayments" type="checkbox"> Payment updates</label>
+                            <label class="admin-checkbox"><input id="notifyCheckins" type="checkbox"> Check-in reminders</label>
+                            <label class="admin-checkbox"><input id="emailNotifications" type="checkbox"> Email notification preference</label>
+                            <p class="admin-form__hint">Email delivery requires an email provider to be configured in Supabase.</p>
+                            <button class="admin-primary-button" type="submit">Save preferences</button>
+                            <p class="admin-form-status" id="preferencesStatus" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <div class="admin-panel admin-form">
+                            <form id="adminProfileForm">
+                                <h3>Administrator profile</h3>
+                                <label for="adminProfileName">Name</label>
+                                <input id="adminProfileName" required>
+                                <label for="adminProfileEmail">Email address</label>
+                                <input id="adminProfileEmail" type="email" readonly>
+                                <label for="adminProfilePhone">Phone number</label>
+                                <input id="adminProfilePhone" type="tel">
+                                <label for="adminProfilePhoto">Profile picture</label>
+                                <input id="adminProfilePhoto" type="file" accept="image/jpeg,image/png,image/webp">
+                                <button class="admin-primary-button" type="submit">Save profile</button>
+                                <p class="admin-form-status" id="adminProfileStatus" role="status" aria-live="polite"></p>
+                            </form>
+                            <form id="adminPasswordForm">
+                                <h3>Security</h3>
+                                <label for="adminNewPassword">New password</label>
+                                <input id="adminNewPassword" type="password" minlength="8" autocomplete="new-password" required>
+                                <label for="adminConfirmPassword">Confirm new password</label>
+                                <input id="adminConfirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+                                <button class="admin-primary-button" type="submit">Change password</button>
+                                <button class="admin-secondary-button" id="signOutAllSessions" type="button">Sign out all sessions</button>
+                                <p class="admin-form-status" id="adminPasswordStatus" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+
+                        <form class="admin-panel admin-form" id="generalSettingsForm">
+                            <h3>General &amp; regional settings</h3>
+                            <label for="languagePreference">Language</label>
+                            <select id="languagePreference"><option value="en">English</option></select>
+                            <label for="timezonePreference">Time zone</label>
+                            <select id="timezonePreference"><option value="Africa/Lagos">Africa/Lagos</option><option value="UTC">UTC</option></select>
+                            <label for="dateFormatPreference">Date format</label>
+                            <select id="dateFormatPreference"><option value="en-NG">DD/MM/YYYY</option><option value="en-US">MM/DD/YYYY</option><option value="en-CA">YYYY-MM-DD</option></select>
+                            <label for="currencyPreference">Currency</label>
+                            <select id="currencyPreference"><option value="NGN">NGN ₦</option></select>
+                            <p class="admin-form__hint">Hotel prices are stored in NGN. Other currencies require a configured exchange-rate source.</p>
+                            <button class="admin-primary-button" type="submit">Save general settings</button>
+                            <p class="admin-form-status" id="generalSettingsStatus" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </section>
+
+                <footer class="admin-footer">
+                    <span>&copy; 2026 Velona Hotel. All Rights Reserved.</span>
+                    <span class="admin-footer__online"><i></i> Secure admin session</span>
+                </footer>
+            </section>
+        </div>
+    </div>
+
+    <div class="admin-toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

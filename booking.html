@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Booking | Velona Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="booking-background">
+    <header>
+        <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNavigation" data-mobile-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="siteNavigation" aria-label="Main navigation" data-mobile-navigation>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="services.html">Services</a>
+            <a href="messages.html">Chat <span class="support-unread-badge" data-support-unread hidden>0</span></a>
+        </nav>
+        <div class="profile">
+            <img src="asset/person_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+        </div>
+    </header>
+
+    <main class="booking-page">
+        <a class="booking-back" href="rooms.html"><span aria-hidden="true">&larr;</span> Back to rooms</a>
+        <section class="booking-page-intro">
+            <p class="booking-page-intro__eyebrow">VELONA HOTEL / RESERVATIONS</p>
+            <h1>Make room for something special.</h1>
+            <p>Choose your dates and guest details to reserve an available room.</p>
+        </section>
+
+        <div class="booking-panel">
+            <section class="booking-form-panel" aria-labelledby="bookingFormTitle">
+                <div class="booking-form__heading">
+                    <span class="booking-form__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 2v3M17 2v3M4 9h16M5 4h14a2 2 0 0 1 2 2v13H3V6a2 2 0 0 1 2-2Z" />
+                            <path d="M7 13h3v3H7z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 id="bookingFormTitle">Booking details</h2>
+                        <p>Your room is confirmed and assigned as soon as the booking is complete.</p>
+                    </div>
+                </div>
+
+                <form id="bookingForm" class="booking-form">
+                    <div class="booking-form__dates">
+                        <label class="booking-form__field" for="checkIn">
+                            <span>Check-in date</span>
+                            <input id="checkIn" name="checkIn" type="date" required>
+                        </label>
+                        <label class="booking-form__field" for="checkOut">
+                            <span>Check-out date</span>
+                            <input id="checkOut" name="checkOut" type="date" required>
+                        </label>
+                    </div>
+
+                    <div class="booking-form__preferences">
+                        <label class="booking-form__field" for="guests">
+                            <span>Guests</span>
+                            <select id="guests" name="guests" required>
+                                <option value="1">1 guest</option>
+                                <option value="2" selected>2 guests</option>
+                                <option value="3">3 guests</option>
+                                <option value="4">4 guests</option>
+                                <option value="5">5 guests</option>
+                                <option value="6">6 guests</option>
+                            </select>
+                        </label>
+                        <label class="booking-form__field" for="nights">
+                            <span>Number of nights</span>
+                            <input id="nights" name="nights" type="number" min="1" max="365" value="1" required>
+                        </label>
+                    </div>
+
+                    <label class="booking-form__field" for="roomSelect">
+                        <span>Room type</span>
+                        <select id="roomSelect" name="room" required>
+                            <option value="">Loading rooms…</option>
+                        </select>
+                    </label>
+
+                    <label class="booking-form__field" for="guestName">
+                        <span>Full name</span>
+                        <input id="guestName" name="guestName" type="text" autocomplete="name" readonly required>
+                    </label>
+
+                    <label class="booking-form__field" for="guestEmail">
+                        <span>Email address</span>
+                        <input id="guestEmail" name="guestEmail" type="email" autocomplete="email" readonly required>
+                    </label>
+
+                    <label class="booking-form__field" for="guestPhone">
+                        <span>Phone number</span>
+                        <input id="guestPhone" name="guestPhone" type="tel" autocomplete="tel" required>
+                    </label>
+
+                    <label class="booking-form__field" for="paymentMethod">
+                        <span>Payment method</span>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="Pay at hotel">Pay at hotel</option>
+                            <option value="Bank transfer">Bank transfer</option>
+                            <option value="Card at hotel">Card at hotel (in person)</option>
+                        </select>
+                    </label>
+
+                    <section class="booking-payment-instructions" id="paymentInstructions" aria-live="polite" hidden>
+                        <h3 id="paymentInstructionsTitle"></h3>
+                        <p id="paymentInstructionsText"></p>
+                        <div id="bankTransferDetails" hidden>
+                            <dl class="booking-bank-details">
+                                <div><dt>Bank</dt><dd>OPay</dd></div>
+                                <div><dt>Account name</dt><dd>Orobiyi Muhammed Marcus</dd></div>
+                                <div><dt>Account number</dt><dd>8111532261</dd></div>
+                            </dl>
+                            <p class="booking-transfer-total">Transfer amount: <strong id="transferAmount">Choose a room and dates</strong></p>
+                        </div>
+                    </section>
+
+                    <div class="booking-total" aria-live="polite">
+                        <div>
+                            <strong>Total price</strong>
+                            <span id="bookingNights">Choose your dates</span>
+                        </div>
+                        <strong id="bookingEstimate">₦0</strong>
+                    </div>
+
+                    <p class="booking-demo-note">
+                        Live room rates and availability. Online card payments are not available; pay at the hotel or use the bank transfer instructions shown above.
+                    </p>
+                    <button class="booking-submit" id="bookingSubmit" type="submit" disabled>
+                        Confirm booking <span aria-hidden="true">&rarr;</span>
+                    </button>
+                    <p id="bookingStatus" class="booking-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="booking-secure">
+                    <span aria-hidden="true">&#128274;</span> Your booking is saved securely to your account.
+                </p>
+            </section>
+
+            <aside class="booking-summary" aria-label="Selected room details">
+                <div class="booking-gallery">
+                    <img id="bookingRoomImage" class="booking-gallery__main" src="asset/room-1.jpg" alt="Selected hotel room">
+                    <div id="bookingPhotoThumbs" class="booking-gallery__thumbs" aria-label="Room photos"></div>
+                </div>
+
+                <div class="booking-summary__details">
+                    <div class="booking-summary__title-row">
+                        <div>
+                            <p class="booking-summary__eyebrow">YOUR SELECTED ROOM</p>
+                            <h2 id="bookingRoomName">Choose a room</h2>
+                        </div>
+                        <p class="booking-summary__rate">
+                            <strong id="bookingRoomRate">₦0</strong>
+                            <span>/ night</span>
+                        </p>
+                    </div>
+                    <p id="bookingRoomDescription" class="booking-summary__description">
+                        Select a room to see its current details and rate.
+                    </p>
+                    <p id="bookingAvailability" class="booking-summary__description" role="status" aria-live="polite"></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script type="module" src="site-shell.js"></script>
+    <script type="module" src="booking.js"></script>
+</body>
+
+</html>

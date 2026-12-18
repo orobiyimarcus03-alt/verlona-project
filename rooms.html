@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms | Velona Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="rooms-background">
+    <header>
+        <img src="asset/Velona Hotel Luxury Emblem.png" alt="Velona Hotel">
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNavigation" data-mobile-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="siteNavigation" aria-label="Main navigation" data-mobile-navigation>
+            <a href="index.html">Home</a>
+            <a href="rooms.html" aria-current="page">Room</a>
+            <a href="services.html">Services</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="messages.html">Chat <span class="support-unread-badge" data-support-unread hidden>0</span></a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <div class="profile profile--account" id="roomAccountProfile">
+            <a class="profile__sign-in" id="roomProfileSignIn" href="signUp.html">
+                <span class="profile__avatar" aria-hidden="true">
+                    <img src="asset/person_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </span>
+                <span>Sign in / Join</span>
+            </a>
+            <details class="profile__menu" id="roomProfileMenu" hidden>
+                <summary aria-label="Toggle account menu">
+                    <span class="profile__avatar profile__avatar--initials" id="roomProfileAvatar" aria-hidden="true"></span>
+                    <span class="profile__details">
+                        <strong id="roomProfileName"></strong>
+                        <small id="roomProfileEmail"></small>
+                    </span>
+                    <span class="profile__chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="profile__menu-panel">
+                    <div class="profile__panel-heading">
+                        <div>
+                            <p class="profile__eyebrow">MY ACCOUNT</p>
+                            <p class="profile__signed-in"><span></span> Signed in</p>
+                        </div>
+                    </div>
+                    <div class="profile__identity">
+                        <span class="profile__avatar profile__avatar--initials profile__avatar--large" id="roomProfilePanelAvatar" aria-hidden="true"></span>
+                        <span class="profile__identity-details">
+                            <strong id="roomProfilePanelName"></strong>
+                            <small id="roomProfilePanelEmail"></small>
+                        </span>
+                    </div>
+                    <div class="profile__menu-actions">
+                        <button id="roomProfileSignOut" type="button">
+                            <span>Sign out</span>
+                        </button>
+                    </div>
+                    <p class="profile__message" id="roomProfileMessage" role="status" aria-live="polite"></p>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <main class="rooms-page">
+        <section class="rooms-page-intro">
+            <h1>Find Your Perfect Stay</h1>
+            <p>Explore our room collection, live rates, and current inventory.</p>
+        </section>
+
+        <p id="roomCatalogStatus" class="booking-status" role="status" aria-live="polite">Loading rooms…</p>
+        <section id="roomChoices" class="roomChoices" aria-label="Available room types"></section>
+    </main>
+
+    <a class="support-chat-fab" href="messages.html" aria-label="Chat with the hotel admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z" />
+            <path d="M8 11h8M8 14h5" />
+        </svg>
+        <span>Chat with admin</span>
+        <span class="support-unread-badge" data-support-unread hidden>0</span>
+    </a>
+
+    <script type="module" src="site-shell.js"></script>
+    <script type="module" src="rooms.js"></script>
+</body>
+
+</html>
