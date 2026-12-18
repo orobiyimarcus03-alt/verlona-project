@@ -172,5 +172,14 @@ export function monitorForcedSignOut(onSignedOut) {
 }
 
 export function getAuthErrorMessage(error) {
+    if (
+        error instanceof Error
+        && /email rate limit exceeded|over_email_send_rate_limit/i.test(
+            `${error.message} ${error.code || ""}`
+        )
+    ) {
+        return "We couldn't send a confirmation email right now because the email service reached its limit. Please wait and try again later.";
+    }
+
     return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
